@@ -66,6 +66,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p .tools validation
           bash scripts/build-apk.sh --rebuild-rust 2>&1 | tee validation/apk-build.log
           "$ANDROID_BUILD_TOOLS/apksigner" verify --verbose dist/MinHarness.apk | tee validation/apk-signature.log
           "$ANDROID_BUILD_TOOLS/zipalign" -c -P 16 4 dist/MinHarness.apk

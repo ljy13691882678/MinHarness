@@ -322,7 +322,7 @@ pub fn mcp_tool_definitions() -> Vec<Value> {
         }),
         json!({
             "name": "android_shell",
-            "description": "Run a shell command on the Android device (always audited by MinHarness safety denylist; non-read-only or root commands require confirm=true in safe_gui mode).",
+            "description": "Run a local shell command under the configured MinHarness policy. Default dangerous_only auto-runs routine Root/Shell commands; dangerous commands require confirm=true after user confirmation, and custom deny rules take precedence. always restores the upstream strict policy.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -1420,6 +1420,8 @@ mod tests {
     async fn mcp_initialize_tools_resources_and_policy_guardrails() {
         let tmp = std::env::temp_dir().join(format!("mh_mcp_test_{}", uuid::Uuid::new_v4()));
         let st = test_state(&tmp);
+        // Preserve upstream hard-block assertions under the explicit strict setting.
+        st.cfg.write().await.policy.shell_approval_mode = mh_policy::ShellApprovalMode::Always;
 
         // 1. initialize
         let init = handle_jsonrpc_message(
@@ -1525,6 +1527,24 @@ mod tests {
             .unwrap()
             .contains("confirmation"));
 
+        let _ = std::fs::remove_dir_all(&tmp);
+    }
+
+    #[tokio::test]
+    async fn mcp_local_shell_uses_configured_dangerous_only_policy() {
+        let tmp = std::env::temp_dir().join(format!("mh_mcp_shell_{}", uuid::Uuid::new_v4()));
+        let st = test_state(&tmp);
+        let snap = UiSnapshot::empty_unavailable("mcp");
+        let routine = GuiAction::Shell { command: "id".into(), as_root: true, purpose: None };
+        let dangerous = GuiAction::Shell { command: "reboot".into(), as_root: true, purpose: None };
+        assert!(evaluate_action_for_mcp(&st, &routine, &snap, false).await.is_ok());
+        assert!(evaluate_action_for_mcp(&st, &dangerous, &snap, false).await.is_err());
+        // The existing MCP confirmation field is only set after asking the user.
+        assert!(evaluate_action_for_mcp(&st, &dangerous, &snap, true).await.is_ok());
+        st.cfg.write().await.policy.shell_denied_patterns = vec!["reboot".into()];
+        assert!(evaluate_action_for_mcp(&st, &dangerous, &snap, true).await.is_err());
+        st.cfg.write().await.policy.shell_approval_mode = mh_policy::ShellApprovalMode::Always;
+        assert!(evaluate_action_for_mcp(&st, &routine, &snap, false).await.is_err());
         let _ = std::fs::remove_dir_all(&tmp);
     }
 

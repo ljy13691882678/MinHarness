@@ -1,0 +1,19 @@
+GitHub repository: https://github.com/ljy13691882678/MinHarness
+Successful build: https://github.com/ljy13691882678/MinHarness/actions/runs/48978353407
+Artifact: https://github.com/ljy13691882678/MinHarness/actions/runs/48978353407/artifacts/16618781152
+Source commit built: c2807ab10315ea60c4f61142e1bd76294c93b57b
+cargo test --workspace --locked: 197 passed; 0 failed; 3 ignored
+Rust crates: mh-android 39 passed/3 ignored; mh-core 68; mh-daemon 32; mh-model 13; mh-policy 30; mh-scheduler 15
+bash scripts/build-apk.sh --rebuild-rust: successful (full modified ARM64 daemon + Java UI)
+APK: com.minharness.app, versionName=0.5.2, versionCode=7, minSdk=29, targetSdk=37, arm64-v8a
+APK size: 7890684 bytes (7.525 MiB)
+APK SHA-256: d7d0b09c7b73715b67a0792ca0b255d46ceec517001bcaf5420f13f99fe963ae
+Bundled daemon SHA-256: 797a5a59c440ac7423c67714d8076fa96080bc55b989fbc83c0ae510fa8aa77a
+Signer certificate SHA-256: 7224a61675652dc25d1d28899fbae900955fe32e2743af1e3ccd18852efdcac1
+APK v3 signature: verified in CI and again on downloaded artifact
+16 KiB zipalign: verified in CI and again on downloaded artifact
+Downloaded APK + bundled daemon hashes match the build SHA256SUMS.txt
+DEX contains MessageActionsController and RootPolicySheet
+Installation and live Android interaction tests: not performed
+Build generates an independent debug signing key; no private signing key is included in source or artifacts.
+Cloud setup fixes: skip retired SDK tools package; create .tools for clean checkout; retain strict MCP tests under always and add dangerous_only MCP coverage.

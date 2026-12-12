@@ -105,3 +105,21 @@ Rust 隔离测试通过公共 Rust Playground 执行，依赖缓存版本与项�
 当前手机普通 Shell 缺少可直接执行的 `cargo` 和完整 NDK 构建环境；完整 workspace 测试、
 修改版 ARM64 Rust daemon、完整 APK、安装/真机交互测试仍待完整构建环境验证。
 本地生成的 `classes.dex` 仅是前端编译验证产物，不代表可交付的完整修改版 APK。
+
+## 云端完整验收（取代上面的待构建状态）
+
+- Fork：[ljy13691882678/MinHarness](https://github.com/ljy13691882678/MinHarness)。
+- [成功构建日志](https://github.com/ljy13691882678/MinHarness/actions/runs/48978353407)，
+  [APK artifact](https://github.com/ljy13691882678/MinHarness/actions/runs/48978353407/artifacts/16618781152)。
+- 构建源提交：`c2807ab10315ea60c4f61142e1bd76294c93b57b`。
+- 完整 `cargo test --workspace --locked`：**197 passed; 0 failed; 3 ignored**。
+- 完整 `bash scripts/build-apk.sh --rebuild-rust`：成功，包含重新编译的 ARM64 Rust 后端。
+- APK：`7,890,684` 字节（`7.525 MiB`，在 roadmap 的 `7.6 MiB` 上限以内）。
+- APK SHA-256：`d7d0b09c7b73715b67a0792ca0b255d46ceec517001bcaf5420f13f99fe963ae`。
+- v3 签名及 16 KiB 对齐在 CI 和下载后分别校验通过；内置后端哈希与 CI 清单一致。
+- 安装、真机长按菜单及实际 Root 交互尚未实测；3 个硬件相关测试保持跳过。
+- 该 APK 使用构建时生成的独立 debug 签名。覆盖现有安装包取决于签名匹配；若安装器提示
+  签名冲突，先备份原应用数据，再选择安装方式。重复云构建默认会生成另一把 debug 密钥。
+
+完整日志与哈希见 `validation/cloud-*.txt`。原版下载链接仍指向上游发布包，
+定制版请从本节指定 artifact 下载。

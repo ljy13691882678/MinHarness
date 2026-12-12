@@ -1,0 +1,441 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling syn v3.0.10
+   Compiling cfg-if v1.0.5
+   Compiling once_cell v1.21.4
+   Compiling pin-project-lite v0.2.18
+   Compiling bytes v1.12.2
+   Compiling itoa v1.0.19
+   Compiling futures-core v0.3.34
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling cc v1.11.3
+   Compiling synstructure v0.14.0
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling zerofrom-derive v0.1.8
+   Compiling serde_core v1.0.229
+   Compiling zerofrom v0.1.8
+   Compiling tokio-macros v2.7.2
+   Compiling yoke-derive v0.8.4
+   Compiling signal-hook-registry v1.4.8
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling stable_deref_trait v1.2.1
+   Compiling futures-sink v0.3.34
+   Compiling smallvec v1.16.6
+   Compiling yoke v0.8.4
+   Compiling tokio v1.54.1
+   Compiling zerovec-derive v0.11.7
+   Compiling serde v1.0.229
+   Compiling log v0.4.35
+   Compiling zerovec v0.11.9
+   Compiling serde_derive v1.0.229
+   Compiling displaydoc v0.2.7
+   Compiling http v1.5.0
+   Compiling getrandom v0.2.17
+   Compiling tracing-attributes v0.1.31
+   Compiling tracing-core v0.1.36
+   Compiling slab v0.4.12
+   Compiling version_check v0.9.5
+   Compiling tinystr v0.8.5
+   Compiling tokio-util v0.7.20
+   Compiling tracing v0.1.44
+   Compiling futures-macro v0.3.34
+   Compiling utf_types v1.0.0
+   Compiling httparse v1.10.1
+   Compiling hashbrown v0.17.2
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling equivalent v1.0.3
+   Compiling futures-task v0.3.34
+   Compiling indexmap v2.14.2
+   Compiling futures-util v0.3.34
+   Compiling icu_locale_core v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling http-body v1.1.0
+   Compiling zerotrie v0.2.5
+   Compiling potential_utf v0.1.6
+   Compiling ring v0.17.14
+   Compiling icu_normalizer_data v2.4.0
+   Compiling zmij v1.0.23
+   Compiling icu_properties_data v2.4.0
+   Compiling percent-encoding v2.3.2
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling serde_json v1.0.154
+   Compiling memchr v2.8.3
+   Compiling zeroize v1.9.2
+   Compiling tower-service v0.3.3
+   Compiling rustls-pki-types v1.16.0
+   Compiling fnv v1.0.7
+   Compiling zerocopy v0.8.66
+   Compiling atomic-waker v1.1.2
+   Compiling try-lock v0.2.5
+   Compiling bitflags v2.13.2
+   Compiling untrusted v0.9.0
+   Compiling want v0.3.2
+   Compiling h2 v0.4.21
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling form_urlencoded v1.2.3
+   Compiling sync_wrapper v1.0.2
+   Compiling futures-channel v0.3.34
+   Compiling tower-layer v0.3.3
+   Compiling httpdate v1.0.3
+   Compiling anyhow v1.0.105
+   Compiling rustls v0.23.46
+   Compiling hyper v1.13.0
+   Compiling idna_adapter v1.2.2
+   Compiling rustls-webpki v0.103.17
+   Compiling ipnet v2.12.2
+   Compiling subtle v2.6.1
+   Compiling base64 v0.23.1
+   Compiling hyper-util v0.1.21
+   Compiling idna v1.1.0
+   Compiling tower v0.5.3
+   Compiling http-body-util v0.1.5
+   Compiling ryu v1.0.23
+   Compiling serde_urlencoded v0.7.1
+   Compiling url v2.5.9
+   Compiling tokio-rustls v0.26.6
+   Compiling webpki-roots v1.0.12
+   Compiling async-trait v0.1.92
+   Compiling base64 v0.22.1
+   Compiling hyper-rustls v0.27.10
+   Compiling tower-http v0.6.11
+   Compiling ahash v0.8.16
+   Compiling reqwest v0.12.28
+   Compiling pkg-config v0.3.34
+   Compiling autocfg v1.5.1
+   Compiling vcpkg v0.2.15
+   Compiling libsqlite3-sys v0.30.1
+   Compiling num-traits v0.2.19
+   Compiling quick-xml v0.37.5
+   Compiling generic-array v0.14.7
+   Compiling getrandom v0.4.3
+   Compiling hashbrown v0.14.5
+   Compiling typenum v1.20.1
+   Compiling hashlink v0.9.1
+   Compiling mh-android v0.5.2 (/home/runner/work/MinHarness/MinHarness/crates/mh-android)
+   Compiling iana-time-zone v0.1.65
+   Compiling fallible-iterator v0.3.0
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling rusqlite v0.32.1
+   Compiling chrono v0.4.45
+   Compiling uuid v1.29.3
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_core v0.6.4
+   Compiling thiserror v1.0.69
+   Compiling rand_chacha v0.3.1
+   Compiling digest v0.10.7
+   Compiling mh-scheduler v0.5.2 (/home/runner/work/MinHarness/MinHarness/crates/mh-scheduler)
+   Compiling mh-policy v0.5.2 (/home/runner/work/MinHarness/MinHarness/crates/mh-policy)
+   Compiling mh-model v0.5.2 (/home/runner/work/MinHarness/MinHarness/crates/mh-model)
+   Compiling thiserror-impl v1.0.69
+   Compiling cpufeatures v0.2.17
+   Compiling rustversion v1.0.23
+   Compiling sha1 v0.10.7
+   Compiling rand v0.8.8
+   Compiling utf-8 v0.7.6
+   Compiling regex-syntax v0.8.12
+   Compiling byteorder v1.5.0
+   Compiling data-encoding v2.11.1
+   Compiling regex-automata v0.4.19
+   Compiling tungstenite v0.24.0
+   Compiling toml_datetime v0.6.11
+   Compiling serde_spanned v0.6.9
+   Compiling toml_write v0.1.2
+   Compiling heck v0.5.0
+   Compiling lazy_static v1.5.1
+   Compiling mime v0.3.18
+   Compiling winnow v0.7.15
+   Compiling anstyle v1.0.14
+   Compiling clap_lex v1.1.2
+   Compiling clap_builder v4.6.10
+   Compiling toml_edit v0.22.27
+   Compiling axum-core v0.4.5
+   Compiling sharded-slab v0.1.7
+   Compiling clap_derive v4.6.9
+   Compiling matchers v0.2.0
+   Compiling tokio-tungstenite v0.24.0
+   Compiling mh-core v0.5.2 (/home/runner/work/MinHarness/MinHarness/crates/mh-core)
+   Compiling serde_path_to_error v0.1.20
+   Compiling thread_local v1.1.10
+   Compiling matchit v0.7.3
+   Compiling axum v0.7.9
+   Compiling tracing-subscriber v0.3.23
+   Compiling clap v4.6.10
+   Compiling toml v0.8.23
+   Compiling mh-daemon v0.5.2 (/home/runner/work/MinHarness/MinHarness/crates/mh-daemon)
+    Finished `test` profile [unoptimized] target(s) in 1m 14s
+     Running unittests src/lib.rs (target/debug/build/mh-android/34584206c211daa9/out/mh_android-34584206c211daa9)
+
+running 42 tests
+test backend::tests::adb_live_dev_smoke_test ... ignored, requires physical ADB device with /data/local/tmp/mh-sdk installed
+test backend::tests::adb_live_lsposed_smoke_test ... ignored, requires physical ADB device with /data/local/tmp/mh-sdk (xposed-api-82.jar)
+test backend::tests::adb_live_vdisplay_smoke_test ... ignored, requires physical ADB device with MinHarness APK + root
+test apps::tests::resolves_dynamic_localized_app_labels ... ok
+test apps::tests::resolves_chinese_and_exact_packages ... ok
+test backend::tests::m1_v06_display_target_helpers_and_collision_guard_work ... ok
+test backend::tests::m6_collision_guard_case_insensitive_and_empty_foreground_handling ... ok
+test backend::tests::parses_android_16_foreground_activity ... ok
+test backend::tests::quotes_shell_strings_safely ... ok
+test backend::tests::parses_wm_size_override_over_physical ... ok
+test dev_builder::tests::merges_apk_zip_preserves_deflate_handles_data_descriptor_and_aligns_4b_16kb ... ok
+test dev_builder::tests::merges_real_aapt2_base_apk_when_present ... ok
+test backend::tests::m6_display_target_serialization_and_input_prefixes ... ok
+test dev_builder::tests::renders_valid_starter_android_project ... ok
+test dev_builder::tests::renders_valid_lsposed_module_project ... ok
+test dev_builder::tests::validates_project_ids_packages_and_paths ... ok
+test dev_builder::tests::clips_utf8_head_and_tail_safely ... ok
+test dex_analyzer::tests::inflates_fixed_huffman_deflate_and_decodes_mutf8 ... ok
+test dex_analyzer::tests::analyzes_real_minharness_apk_if_present ... ok
+test geek::tests::builds_valid_forensics_scripts ... ok
+test geek::tests::builds_valid_ksu_module_zip_with_action_and_sepolicy ... ok
+test geek::tests::validates_module_ids_and_repos ... ok
+test local_docs::tests::m3_v06_extracts_docx_xlsx_epub_and_searches_allowlisted_docs ... ok
+test local_docs::tests::m3_v06_sandbox_blocks_system_paths_symlinks_and_secret_files ... ok
+test dex_analyzer::tests::parses_synthetic_dex_finds_string_xref_and_disassembles ... ok
+test local_docs::tests::m3_v06_truncates_plain_text_and_extracts_basic_pdf_text ... ok
+test local_docs::tests::m6_epub_skips_nav_toc_and_strips_script_style_head ... ok
+test local_docs::tests::m6_docx_extracts_table_cells_and_multiple_paragraphs ... ok
+test local_docs::tests::m6_xlsx_extracts_numeric_and_inline_string_cells_without_shared_strings ... ok
+test pilot::tests::validates_pilot_rules_and_builds_sync_script ... ok
+test pilot::tests::builds_status_script_manage_and_cleanup_scripts ... ok
+test som::tests::som_mark_payload_and_legend_redact_passwords ... ok
+test som::tests::som_adb_fallback_defaults_to_lossless_with_marks ... ok
+test som::tests::som_select_marks_preserves_node_ids_filters_huge_containers_and_caps_at_max ... ok
+test local_docs::tests::m6_forbidden_doc_path_syntax_and_search_subdir_sandbox ... ok
+test ui_tree::tests::handles_landscape_rotation_and_swaps_screen_dimensions ... ok
+test ui_tree::tests::ignores_control_chars_and_status_bar_clock_noise ... ok
+test ui_tree::tests::parses_bounds_accurately ... ok
+test usb_kvm::tests::validates_hid_descriptors_and_key_encodings ... ok
+test ui_tree::tests::annotates_row_switch_and_changes_state_hash_on_toggle ... ok
+test ui_tree::tests::parses_prunes_and_inherits_clickability ... ok
+test usb_kvm::tests::validates_iso_paths_and_builds_gadget_scripts ... ok
+
+test result: ok. 39 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/mh-core/ee1dea2347949acb/out/mh_core-ee1dea2347949acb)
+
+running 68 tests
+test agent::router::tests::m1_router_degrades_to_primary_when_unconfigured ... ok
+test agent::router::tests::m1_router_partial_role_config_falls_back_to_primary_for_unset_role ... ok
+test agent::router::tests::m1_prepare_messages_preserves_prefix_strips_foreign_reasoning_and_historical_images ... ok
+test agent::router::tests::m1_router_state_machine_planner_executor_vision_transitions ... ok
+test agent::tests::compacts_old_screen_observations_when_over_budget ... ok
+test agent::tests::emits_session_finished_even_when_initial_observe_fails ... ok
+test agent::tests::m1_assistant_auto_observes_after_gui_action ... ok
+test agent::tests::m1_assistant_lazy_direct_completion_skips_observe ... ok
+test agent::tests::end_to_end_spill_memory_checkpoints_and_session_fork ... ok
+test agent::tests::m1_observe_mode_parse_and_roundtrip ... ok
+test agent::tests::m1_assistant_observe_screen_then_tap_works ... ok
+test agent::tests::executes_end_to_end_gui_loop_multi_turn_and_audit ... ok
+test agent::tests::m1_user_steer_injected_mid_run_and_recorded ... ok
+test agent::tests::m1_heterogeneous_routing_e2e_preserves_kv_prefix_and_records_role_stats ... ok
+test agent::tests::m1_som_auto_fallback_and_privacy_block_on_inspect_visual ... ok
+test agent::tests::m1_v06_virtual_display_launch_blocks_same_package_foreground_collision ... ok
+test agent::tests::m1_v06_main_and_virtual_display_true_concurrency ... ok
+test agent::tests::m1_virtual_display_with_concurrent_assistant_chat_no_deadlock ... ok
+test agent::tests::m2_privacy_blocked_package_blocks_ui_tree_and_screenshot ... ok
+test agent::tests::m2_redact_pii_before_llm_sanitizes_screen_secrets ... ok
+test agent::tests::m2_web_fetch_ssrf_blocked_in_agent_loop ... ok
+test agent::tests::m3_model_likely_supports_vision_heuristic ... ok
+test agent::tests::m2_agent_ssh_list_spill_and_session_scope_approval_flow ... ok
+test agent::tests::m3_image_attachment_builds_multimodal_user_parts_and_saves_file ... ok
+test agent::tests::m3_text_attachment_saves_and_spills_when_oversized ... ok
+test agent::tests::m3_vision_model_auto_routes_when_primary_model_is_text_only ... ok
+test agent::tests::m3_vision_model_runtime_error_fallback_retries_vision_model ... ok
+test agent::tests::m1_v06_clipboard_lock_serializes_dual_screen_paste ... ok
+test agent::tests::multi_tool_call_with_done_closes_all_sibling_tool_calls ... ok
+test agent::tests::phase2_todo_options_session_scope_and_action_cards ... ok
+test agent::tests::phase3_jobs_and_subagent_with_virtual_display ... ok
+test agent::tests::recovers_corrupted_legacy_checkpoint_on_continuation ... ok
+test compaction::tests::preserves_prefix_below_threshold_and_cuts_cleanly_above ... ok
+test compaction::tests::uses_llm_summary_and_falls_back_cleanly ... ok
+test conversation_edit::tests::rewind_and_branch_keep_state_and_events_consistent ... ok
+test agent::tests::m4_v06_approval_broker_times_out_and_auto_denies ... ok
+test mcp_client::tests::m2_mcp_fleet_groups_tags_allowlist_cache_and_probe ... ok
+test mcp_client::tests::registers_probes_lists_and_calls_external_mcp_server ... ok
+test memory::tests::m2_v06_fts5_cjk_two_char_and_multi_char_recall ... ok
+test jobs::tests::runs_waits_lists_and_cancels_background_jobs ... ok
+test agent::tests::pauses_with_chinese_notice_at_max_steps_and_continues_session ... ok
+test memory::tests::m2_v06_migrates_legacy_json_atomically_and_backs_up ... ok
+test memory::tests::m6_memory_category_aliases_and_search_tokenizer_edge_cases ... ok
+test memory::tests::m2_v06_hit_count_reinforcement_and_time_decay_ordering ... ok
+test memory::tests::m2_v06_maintenance_archives_stale_notes_and_consolidation_blocks_secrets ... ok
+test profile::tests::parses_profile_aliases_and_scopes_capabilities ... ok
+test memory::tests::m6_memory_consolidation_dry_run_and_pinned_device_archive_immunity ... ok
+test spill::tests::spills_utf8_content_and_reads_slices_and_queries ... ok
+test ssh_hosts::tests::m2_build_ssh_args_enforces_batchmode_pubkey_and_host_key_checks ... ok
+test skills::tests::skill_lifecycle_evolution_xp_and_rollback_work ... ok
+test ssh_hosts::tests::m2_ssh_validates_host_blocks_option_injection_and_inline_keys ... ok
+test subagent::tests::child_config_increments_depth_and_clamps_steps ... ok
+test tools::tests::m1_tap_element_and_mark_id_alias_parse ... ok
+test tools::tests::m2_mcp_list_and_ssh_tools_parse_and_schema_flags ... ok
+test ssh_hosts::tests::m2_ssh_store_crud_exec_disabled_timeout_and_probe_fleet ... ok
+test tools::tests::m6_personal_data_and_scheduler_tool_validation_errors ... ok
+test tools::tests::m6_scheduler_upsert_accepts_string_and_object_event_rule_json ... ok
+test tools::tests::m3_v06_personal_data_tools_respect_profile_and_parse_args ... ok
+test tools::tests::parses_spill_and_memory_tool_calls ... ok
+test tools::tests::profile_tool_filtering_reduces_schema_surface_dramatically ... ok
+test web_tools::tests::parse_duckduckgo_html_extracts_results_and_unwraps_uddg ... ok
+test web_tools::tests::parse_duckduckgo_html_respects_limit_and_handles_empty ... ok
+test web_tools::tests::strip_html_preserves_paragraphs_and_normalizes_whitespace ... ok
+test web_tools::tests::strip_html_removes_scripts_styles_and_decodes_entities ... ok
+test web_tools::tests::web_fetch_blocks_ssrf_loopback_and_private_targets_before_connecting ... ok
+test trajectory::tests::records_step_checkpoints_and_forks_with_spills ... ok
+test memory::tests::upserts_matches_searches_and_deletes_memories_atomically ... ok
+test agent::tests::unlimited_max_steps_zero_runs_past_60_steps ... ok
+
+test result: ok. 68 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.04s
+
+     Running unittests src/main.rs (target/debug/build/mh-daemon/f0fd879d62a50c39/out/minharness-f0fd879d62a50c39)
+
+running 32 tests
+test channels::tests::allowlist_default_deny_and_command_parsing ... ok
+test channels::tests::sha256_and_hmac_vectors_and_signature_verification ... ok
+test channels::tests::feishu_pbbp2_ws_ack_and_card_approval_roundtrip ... ok
+test channels::tests::webhook_http_routes_event_bridge_and_proactive_reports ... ok
+test mcp::tests::m2_inbound_mcp_som_privacy_install_apk_logcat_and_remote_hosts ... ok
+test mcp::tests::mcp_http_route_enforces_bearer_auth ... ok
+test channels::tests::router_steers_running_task_and_resolves_approvals ... ok
+test mcp::tests::mcp_local_shell_uses_configured_dangerous_only_policy ... ok
+test mcp::tests::mcp_initialize_tools_resources_and_policy_guardrails ... ok
+test web::tests::custom_port_validation_mcp_info_and_config_update ... ok
+test web::tests::config_max_steps_supports_unlimited_and_unbounded_values ... ok
+test channels::tests::telegram_adapter_chunking_mock_api_and_callback ... ok
+test web::tests::enforces_bearer_token_and_provider_and_skill_endpoints ... ok
+test channels::tests::matrix_adapter_sync_bootstrap_and_outbound ... ok
+test web::tests::m1_config_persists_model_routing_and_som_overlay ... ok
+test web::tests::m1_web_concurrency_lanes_steer_scoped_stop_and_config ... ok
+test web::tests::custom_shell_config_and_conversation_edit_http_contract ... ok
+test web::tests::m2_config_persists_privacy_and_web_search_without_leaking_key ... ok
+test web::tests::m3_start_task_req_parses_observe_mode_and_attachments ... ok
+test web::tests::m2_observe_endpoint_blocks_privacy_blacklisted_package ... ok
+test web::tests::m3_config_persists_vision_model ... ok
+test web::tests::m2_ssh_hosts_routes_reject_passwords_crud_filter_and_probe ... ok
+test web::tests::m6_config_persists_privacy_and_personal_data_switches ... ok
+test web::tests::m6_scheduler_http_rejects_secret_prompt_and_returns_404_missing_job ... ok
+test web::tests::m6_scheduler_routes_require_bearer_auth ... ok
+test web::tests::mcp_clients_jobs_subagent_config_and_session_scope_approval_routes ... ok
+test web::tests::reconcile_upgrades_legacy_presets_while_preserving_custom_models ... ok
+test web::tests::reset_models_and_empty_body_model_fetch_routes ... ok
+test web::tests::vdisplay_screenshot_preview_query_params_and_states ... ok
+test web::tests::m4_scheduler_routes_and_zero_token_sentinel_filtering ... ok
+test web::tests::memory_crud_policy_audit_session_fork_compact_and_config_profile ... ok
+test web::tests::m3_tasks_endpoint_accepts_multimodal_attachments ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running unittests src/lib.rs (target/debug/build/mh-model/389d072a5115667e/out/mh_model-389d072a5115667e)
+
+running 13 tests
+test tests::anthropic_uses_adaptive_thinking_for_claude_5x_and_legacy_for_45 ... ok
+test tests::builds_anthropic_request_coalescing_user_and_tool_results ... ok
+test tests::builds_gemini_request_with_sanitized_schema_and_function_response_name ... ok
+test tests::builds_codex_responses_request_and_parses_tool_calls ... ok
+test tests::normalizes_deepseek_endpoint_urls ... ok
+test tests::filters_non_chat_models_ranks_latest_first_and_parses_codex_slugs ... ok
+test tests::openai_chat_uses_max_completion_tokens_for_gpt6_and_reasoning_models ... ok
+test tests::gemini_uses_thinking_level_for_v3_and_v4_and_budget_for_v25 ... ok
+test tests::parses_codex_auth_json_and_extracts_jwt_account_id ... ok
+test tests::sanitizes_dangling_and_interleaved_tool_call_histories ... ok
+test tests::serializes_multimodal_user_message ... ok
+test tests::truncates_multibyte_utf8_errors_without_panicking ... ok
+test tests::serializes_deepseek_thinking_depth_and_openai_reasoning_correctly ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/mh-policy/a6402774a1059519/out/mh_policy-a6402774a1059519)
+
+running 30 tests
+test shell_policy::tests::custom_deny_wins_and_observe_never_executes ... ok
+test shell_policy::tests::default_engine_auto_runs_root_and_gates_background_danger ... ok
+test shell_policy::tests::old_config_without_shell_fields_uses_dangerous_only ... ok
+test tests::allows_readonly_probe_and_gates_ksu_install ... ok
+test tests::allows_virtual_display_forensics_and_inspect_with_observe_guard ... ok
+test shell_policy::tests::dangerous_commands_require_individual_confirmation ... ok
+test shell_policy::tests::routine_root_commands_do_not_prompt ... ok
+test tests::audits_skill_persistence_and_blocks_destructive_skills ... ok
+test tests::blocks_payment_tap_in_safe_gui_and_default_full_auto ... ok
+test tests::blocks_obfuscated_shell_bypasses ... ok
+test tests::enforces_dev_tool_policy_across_all_modes ... ok
+test tests::enforces_spill_and_memory_policy_guardrails ... ok
+test tests::enforces_jobs_subagent_and_mcp_client_policy ... ok
+test tests::guards_sensitive_open_uri_and_unsafe_ksu_scripts ... ok
+test tests::classifies_readonly_vs_mutating_shell_and_avoids_command_dump_in_reason ... ok
+test tests::enforces_kvm_and_pilot_policy_across_all_modes ... ok
+test tests::m2_privacy_wildcard_matching_and_web_search_policy ... ok
+test tests::m2_privacy_blocked_packages_and_pii_redaction ... ok
+test tests::m2_ssrf_blocks_loopback_private_obfuscated_and_bad_schemes ... ok
+test tests::m2_validate_url_handles_tricky_authorities_and_ports ... ok
+test tests::m2_ssh_policy_audits_destructive_gates_writes_and_allows_readonly_scopes ... ok
+test tests::m2_ssrf_blocks_cgnat_documentation_and_ipv6_ula_sites ... ok
+test tests::m6_contacts_search_rejects_control_whitespace_only_queries ... ok
+test tests::m3_v06_enforces_calendar_contacts_and_local_docs_policy ... ok
+test tests::m6_local_docs_custom_allowlist_and_case_insensitive_secret_denial ... ok
+test tests::m4_v06_enforces_scheduler_policy_and_prompt_audit ... ok
+test tests::m6_local_docs_search_blocks_forbidden_subdir_in_all_modes ... ok
+test tests::m6_scheduler_upsert_audits_name_and_prompt_for_secrets ... ok
+test tests::m6_policy_config_defaults_and_custom_personal_data_toggles ... ok
+test tests::m6_scheduler_delete_mode_gating ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/mh-scheduler/ae3e0543cfa2f4da/out/mh_scheduler-ae3e0543cfa2f4da)
+
+running 15 tests
+test cron::tests::evaluates_missed_policy_and_quiet_hours_correctly ... ok
+test cron::tests::m6_quiet_hours_rejects_malformed_and_equal_windows ... ok
+test cron::tests::m6_evaluates_exact_90s_grace_boundary_and_future_not_due ... ok
+test cron::tests::m6_parses_shorthands_and_named_weekdays ... ok
+test cron::tests::m6_resolves_timezone_offsets_and_handles_leap_year_feb29 ... ok
+test sentinel::tests::anti_loop_and_privacy_blocked_notifications_drop_at_zero_tokens ... ok
+test cron::tests::parses_cron_steps_ranges_lists_and_day_boundaries ... ok
+test sentinel::tests::m6_notification_wildcard_package_and_case_insensitive_keywords ... ok
+test sentinel::tests::m6_usb_vendor_product_id_matching_and_cooldown_guard ... ok
+test sentinel::tests::m6_battery_thermal_trigger_and_empty_rule_rejects_noise ... ok
+test sentinel::tests::enforces_cooldown_dedup_quiet_hours_daily_cap_and_battery_usb_wifi ... ok
+test sentinel::tests::m6_wifi_disconnect_matching_and_disabled_job_ignored ... ok
+test store::tests::m6_upsert_clamps_guardrails_and_validates_inputs ... ok
+test store::tests::sqlite_store_crud_due_claim_and_run_history ... ok
+test store::tests::m6_claim_records_skipped_quiet_hours_and_skipped_daily_cap_statuses ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests mh_android
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests mh_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mh_model
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mh_policy
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mh_scheduler
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

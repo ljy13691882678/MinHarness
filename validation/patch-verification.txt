@@ -1,0 +1,4 @@
+Patch dry-run: passed
+Patch replay on original baseline: passed
+Post-replay tree comparison: identical
+Source ZIP roundtrip: identical

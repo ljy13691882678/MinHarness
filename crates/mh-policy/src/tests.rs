@@ -1,3 +1,7 @@
+fn strict_policy_config() -> PolicyConfig {
+    PolicyConfig { shell_approval_mode: ShellApprovalMode::Always, ..Default::default() }
+}
+
 use super::*;
 use mh_android::{Bounds, GuiAction, ScreenSize, UiNode, UiSnapshot};
 
@@ -52,12 +56,13 @@ use mh_android::{Bounds, GuiAction, ScreenSize, UiNode, UiSnapshot};
             y: None,
         };
         assert!(matches!(
-            PolicyEngine::new(PolicyConfig::default()).evaluate(&action, &snap),
+            PolicyEngine::new(strict_policy_config()).evaluate(&action, &snap),
             PolicyDecision::RequireApproval { .. }
         ));
         assert!(matches!(
             PolicyEngine::new(PolicyConfig {
                 mode: PolicyMode::FullAuto,
+            shell_approval_mode: ShellApprovalMode::Always,
                 ..Default::default()
             })
             .evaluate(&action, &snap),
@@ -69,6 +74,7 @@ use mh_android::{Bounds, GuiAction, ScreenSize, UiNode, UiSnapshot};
     fn blocks_obfuscated_shell_bypasses() {
         let engine = PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::FullAuto,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         });
         let snap = sample_snapshot("com.android.settings", "设置", false);
@@ -99,7 +105,7 @@ use mh_android::{Bounds, GuiAction, ScreenSize, UiNode, UiSnapshot};
 
     #[test]
     fn guards_sensitive_open_uri_and_unsafe_ksu_scripts() {
-        let engine = PolicyEngine::new(PolicyConfig::default());
+        let engine = PolicyEngine::new(strict_policy_config());
         let snap = sample_snapshot("com.android.settings", "设置", false);
 
         assert!(matches!(
@@ -143,7 +149,7 @@ use mh_android::{Bounds, GuiAction, ScreenSize, UiNode, UiSnapshot};
 
     #[test]
     fn allows_readonly_probe_and_gates_ksu_install() {
-        let engine = PolicyEngine::new(PolicyConfig::default());
+        let engine = PolicyEngine::new(strict_policy_config());
         let snap = sample_snapshot("com.minharness.app", "MinHarness", false);
 
         assert_eq!(
@@ -177,7 +183,7 @@ use mh_android::{Bounds, GuiAction, ScreenSize, UiNode, UiSnapshot};
 
     #[test]
     fn audits_skill_persistence_and_blocks_destructive_skills() {
-        let engine = PolicyEngine::new(PolicyConfig::default());
+        let engine = PolicyEngine::new(strict_policy_config());
         let snap = sample_snapshot("com.minharness.app", "MinHarness", false);
 
         assert_eq!(
@@ -219,7 +225,7 @@ use mh_android::{Bounds, GuiAction, ScreenSize, UiNode, UiSnapshot};
 
     #[test]
     fn classifies_readonly_vs_mutating_shell_and_avoids_command_dump_in_reason() {
-        let engine = PolicyEngine::new(PolicyConfig::default());
+        let engine = PolicyEngine::new(strict_policy_config());
         let snap = sample_snapshot("com.minharness.app", "MinHarness", false);
 
         // Exact multi-segment read-only hardware probe command with 2>/dev/null, quotes containing "->", and $(cat ...)
@@ -336,14 +342,17 @@ use mh_android::{Bounds, GuiAction, ScreenSize, UiNode, UiSnapshot};
 
         let observe = PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::ObserveOnly,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         });
         let safe = PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::SafeGui,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         });
         let full = PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::FullAuto,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         });
 
@@ -412,10 +421,12 @@ use mh_android::{Bounds, GuiAction, ScreenSize, UiNode, UiSnapshot};
         let snap = sample_snapshot("com.minharness.app", "MinHarness", false);
         let observe = PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::ObserveOnly,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         });
         let safe = PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::SafeGui,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         });
 
@@ -456,14 +467,17 @@ use mh_android::{Bounds, GuiAction, ScreenSize, UiNode, UiSnapshot};
         let snap = sample_snapshot("com.minharness.app", "MinHarness", false);
         let observe = PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::ObserveOnly,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         });
         let safe = PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::SafeGui,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         });
         let full = PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::FullAuto,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         });
 
@@ -560,14 +574,17 @@ use mh_android::{Bounds, GuiAction, ScreenSize, UiNode, UiSnapshot};
         let snap = sample_snapshot("com.example.demo", "Demo", false);
         let observe = PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::ObserveOnly,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         });
         let safe = PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::SafeGui,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         });
         let full = PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::FullAuto,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         });
 
@@ -640,14 +657,17 @@ use mh_android::{Bounds, GuiAction, ScreenSize, UiNode, UiSnapshot};
         let snap = sample_snapshot("com.example.demo", "Demo", false);
         let observe = PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::ObserveOnly,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         });
         let safe = PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::SafeGui,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         });
         let full = PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::FullAuto,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         });
 
@@ -799,6 +819,7 @@ use mh_android::{Bounds, GuiAction, ScreenSize, UiNode, UiSnapshot};
                 matches!(
                     PolicyEngine::new(PolicyConfig {
                         mode: PolicyMode::FullAuto,
+            shell_approval_mode: ShellApprovalMode::Always,
                         ..Default::default()
                     })
                     .evaluate(&action, &sample_snapshot("com.android.chrome", "", false)),
@@ -811,7 +832,7 @@ use mh_android::{Bounds, GuiAction, ScreenSize, UiNode, UiSnapshot};
 
         assert!(validate_outbound_url("https://example.com/docs?q=1").is_ok());
         assert_eq!(
-            PolicyEngine::new(PolicyConfig::default()).evaluate(
+            PolicyEngine::new(strict_policy_config()).evaluate(
                 &GuiAction::WebFetch {
                     url: "https://example.com/docs".into(),
                     max_chars: Some(2000),
@@ -876,6 +897,7 @@ use mh_android::{Bounds, GuiAction, ScreenSize, UiNode, UiSnapshot};
     fn m2_privacy_wildcard_matching_and_web_search_policy() {
         let engine = PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::ObserveOnly,
+            shell_approval_mode: ShellApprovalMode::Always,
             privacy_blocked_packages: vec!["com.mybank.*".into(), "com.vault.app".into()],
             redact_pii_before_llm: true,
             ..Default::default()
@@ -911,13 +933,15 @@ use mh_android::{Bounds, GuiAction, ScreenSize, UiNode, UiSnapshot};
 #[test]
 fn m3_v06_enforces_calendar_contacts_and_local_docs_policy() {
     let snap = sample_snapshot("com.android.settings", "", false);
-    let safe_engine = PolicyEngine::new(PolicyConfig::default());
+    let safe_engine = PolicyEngine::new(strict_policy_config());
     let full_engine = PolicyEngine::new(PolicyConfig {
         mode: PolicyMode::FullAuto,
+            shell_approval_mode: ShellApprovalMode::Always,
         ..Default::default()
     });
     let obs_engine = PolicyEngine::new(PolicyConfig {
         mode: PolicyMode::ObserveOnly,
+            shell_approval_mode: ShellApprovalMode::Always,
         ..Default::default()
     });
 
@@ -967,6 +991,7 @@ fn m3_v06_enforces_calendar_contacts_and_local_docs_policy() {
     // Disabled toggles deny access even in FullAuto
     let disabled_engine = PolicyEngine::new(PolicyConfig {
         mode: PolicyMode::FullAuto,
+            shell_approval_mode: ShellApprovalMode::Always,
         allow_calendar_read: false,
         allow_contacts_read: false,
         allow_local_docs_read: false,
@@ -1037,13 +1062,15 @@ fn m3_v06_enforces_calendar_contacts_and_local_docs_policy() {
 #[test]
 fn m4_v06_enforces_scheduler_policy_and_prompt_audit() {
     let snap = sample_snapshot("com.android.settings", "", false);
-    let safe_engine = PolicyEngine::new(PolicyConfig::default());
+    let safe_engine = PolicyEngine::new(strict_policy_config());
     let full_engine = PolicyEngine::new(PolicyConfig {
         mode: PolicyMode::FullAuto,
+            shell_approval_mode: ShellApprovalMode::Always,
         ..Default::default()
     });
     let obs_engine = PolicyEngine::new(PolicyConfig {
         mode: PolicyMode::ObserveOnly,
+            shell_approval_mode: ShellApprovalMode::Always,
         ..Default::default()
     });
 
@@ -1133,7 +1160,7 @@ fn m4_v06_enforces_scheduler_policy_and_prompt_audit() {
 
 #[test]
 fn m6_policy_config_defaults_and_custom_personal_data_toggles() {
-    let def = PolicyConfig::default();
+    let def = strict_policy_config();
     assert!(def.allow_calendar_read);
     assert!(def.allow_contacts_read);
     assert!(def.allow_local_docs_read);
@@ -1154,13 +1181,15 @@ fn m6_policy_config_defaults_and_custom_personal_data_toggles() {
 fn m6_local_docs_search_blocks_forbidden_subdir_in_all_modes() {
     let snap = sample_snapshot("com.android.settings", "", false);
     let engines = [
-        PolicyEngine::new(PolicyConfig::default()),
+        PolicyEngine::new(strict_policy_config()),
         PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::FullAuto,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         }),
         PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::ObserveOnly,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         }),
     ];
@@ -1197,6 +1226,7 @@ fn m6_local_docs_custom_allowlist_and_case_insensitive_secret_denial() {
     let snap = sample_snapshot("com.android.settings", "", false);
     let custom_engine = PolicyEngine::new(PolicyConfig {
         mode: PolicyMode::FullAuto,
+            shell_approval_mode: ShellApprovalMode::Always,
         local_docs_allowlist: vec!["/sdcard/CustomDocs".into()],
         ..Default::default()
     });
@@ -1236,6 +1266,7 @@ fn m6_scheduler_upsert_audits_name_and_prompt_for_secrets() {
     let snap = sample_snapshot("com.android.settings", "", false);
     let full = PolicyEngine::new(PolicyConfig {
         mode: PolicyMode::FullAuto,
+            shell_approval_mode: ShellApprovalMode::Always,
         ..Default::default()
     });
     let key_in_name = GuiAction::SchedulerUpsert {
@@ -1291,13 +1322,14 @@ fn m6_scheduler_delete_mode_gating() {
     assert!(matches!(
         PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::ObserveOnly,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         })
         .evaluate(&del, &snap),
         PolicyDecision::Deny { .. }
     ));
     assert!(matches!(
-        PolicyEngine::new(PolicyConfig::default()).evaluate(&del, &snap),
+        PolicyEngine::new(strict_policy_config()).evaluate(&del, &snap),
         PolicyDecision::RequireApproval {
             risk: RiskLevel::Medium,
             ..
@@ -1306,6 +1338,7 @@ fn m6_scheduler_delete_mode_gating() {
     assert_eq!(
         PolicyEngine::new(PolicyConfig {
             mode: PolicyMode::FullAuto,
+            shell_approval_mode: ShellApprovalMode::Always,
             ..Default::default()
         })
         .evaluate(&del, &snap),
@@ -1318,6 +1351,7 @@ fn m6_contacts_search_rejects_control_whitespace_only_queries() {
     let snap = sample_snapshot("com.android.settings", "", false);
     let full = PolicyEngine::new(PolicyConfig {
         mode: PolicyMode::FullAuto,
+            shell_approval_mode: ShellApprovalMode::Always,
         ..Default::default()
     });
     assert!(matches!(
@@ -1337,11 +1371,13 @@ fn m2_ssh_policy_audits_destructive_gates_writes_and_allows_readonly_scopes() {
     let snap = sample_snapshot("com.android.settings", "", false);
     let observe = PolicyEngine::new(PolicyConfig {
         mode: PolicyMode::ObserveOnly,
+            shell_approval_mode: ShellApprovalMode::Always,
         ..Default::default()
     });
-    let safe = PolicyEngine::new(PolicyConfig::default());
+    let safe = PolicyEngine::new(strict_policy_config());
     let full = PolicyEngine::new(PolicyConfig {
         mode: PolicyMode::FullAuto,
+            shell_approval_mode: ShellApprovalMode::Always,
         ..Default::default()
     });
 

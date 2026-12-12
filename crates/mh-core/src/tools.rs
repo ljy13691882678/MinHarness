@@ -486,7 +486,7 @@ pub fn build_tools_with_flags(flags: ToolBuildFlags) -> Vec<ToolDefinition> {
     if profile.include_root_shell(include_shell) {
         tools.push(tool(
             "shell",
-            "Run a custom Android shell command when specialized tools above do not cover the query (root commands require human approval; destructive commands & bypasses are hard-blocked). ALWAYS provide a concise Chinese `purpose` explaining what this command reads or modifies so the user can review and approve it.",
+            "Run a custom Android shell command when specialized tools do not cover the query. Default policy auto-runs routine Root/Shell commands and requests per-call approval for dangerous commands; user deny rules take precedence, and strict mode restores upstream approvals. ALWAYS provide a concise Chinese `purpose` explaining what the command reads or modifies.",
             json!({
                 "type": "object",
                 "properties": {

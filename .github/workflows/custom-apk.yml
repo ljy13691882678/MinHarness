@@ -1,0 +1,79 @@
+name: Custom APK - Root policy and message actions
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'crates/**'
+      - 'android-app/**'
+      - 'Cargo.*'
+      - 'scripts/**'
+      - '.github/workflows/custom-apk.yml'
+  pull_request:
+    paths:
+      - 'crates/**'
+      - 'android-app/**'
+      - 'Cargo.*'
+      - '.github/workflows/custom-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CARGO_TERM_COLOR: never
+      CARGO_BUILD_JOBS: '2'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - uses: android-actions/setup-android@v3
+      - name: Prepare Android SDK and NDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;27.2.12479018'
+          TOOLCHAIN="$ANDROID_HOME/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_BUILD_TOOLS=$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_ENV"
+          echo "ANDROID_PLATFORM_JAR=$ANDROID_HOME/platforms/android-36/android.jar" >> "$GITHUB_ENV"
+          echo "CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$TOOLCHAIN/aarch64-linux-android29-clang" >> "$GITHUB_ENV"
+          echo "CC_aarch64_linux_android=$TOOLCHAIN/aarch64-linux-android29-clang" >> "$GITHUB_ENV"
+          echo "AR_aarch64_linux_android=$TOOLCHAIN/llvm-ar" >> "$GITHUB_ENV"
+      - name: Fetch locked dependencies
+        run: cargo fetch --locked
+      - name: Test complete Rust workspace
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p validation
+          cargo test --workspace --locked 2>&1 | tee validation/workspace-tests.log
+      - name: Build APK including the modified Rust daemon
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/build-apk.sh --rebuild-rust 2>&1 | tee validation/apk-build.log
+          "$ANDROID_BUILD_TOOLS/apksigner" verify --verbose dist/MinHarness.apk | tee validation/apk-signature.log
+          "$ANDROID_BUILD_TOOLS/zipalign" -c -P 16 4 dist/MinHarness.apk
+          sha256sum dist/MinHarness.apk target/aarch64-linux-android/release/minharness > validation/SHA256SUMS.txt
+      - name: Upload APK and validation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MinHarness-custom-apk
+          path: |
+            dist/MinHarness.apk
+            validation/
+          if-no-files-found: error
+          retention-days: 14

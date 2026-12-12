@@ -15,7 +15,7 @@ pub(crate) fn audit_pilot_java_source(src: &str) -> Option<String> {
 
 /// Normalize shell command text against simple obfuscation (quote splicing, backslash escaping,
 /// extra whitespace) before security auditing.
-fn normalize_shell_for_audit(cmd: &str) -> String {
+pub(crate) fn normalize_shell_for_audit(cmd: &str) -> String {
     let mut unquoted = String::with_capacity(cmd.len());
     let mut chars = cmd.chars().peekable();
     while let Some(c) = chars.next() {

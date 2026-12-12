@@ -239,6 +239,9 @@ struct ConfigView {
     github_proxy: String,
     enable_volume_killswitch: bool,
     full_auto_protect_payments: bool,
+    shell_approval_mode: mh_policy::ShellApprovalMode,
+    shell_approval_patterns: Vec<String>,
+    shell_denied_patterns: Vec<String>,
     privacy_blocked_packages: Vec<String>,
     redact_pii_before_llm: bool,
     web_search_provider: String,
@@ -307,6 +310,9 @@ pub(super) async fn get_config_handler(State(st): State<Arc<WebState>>) -> impl 
             github_proxy: cfg.device.github_proxy.clone(),
             enable_volume_killswitch: cfg.policy.enable_volume_killswitch,
             full_auto_protect_payments: cfg.policy.full_auto_protect_payments,
+            shell_approval_mode: cfg.policy.shell_approval_mode,
+            shell_approval_patterns: cfg.policy.shell_approval_patterns.clone(),
+            shell_denied_patterns: cfg.policy.shell_denied_patterns.clone(),
             privacy_blocked_packages: cfg.policy.privacy_blocked_packages.clone(),
             redact_pii_before_llm: cfg.policy.redact_pii_before_llm,
             web_search_provider: cfg.agent.web_search_provider.clone(),
@@ -352,6 +358,9 @@ pub(super) struct UpdateConfigReq {
     github_proxy: Option<String>,
     enable_volume_killswitch: Option<bool>,
     full_auto_protect_payments: Option<bool>,
+    shell_approval_mode: Option<mh_policy::ShellApprovalMode>,
+    shell_approval_patterns: Option<Vec<String>>,
+    shell_denied_patterns: Option<Vec<String>>,
     privacy_blocked_packages: Option<Vec<String>>,
     redact_pii_before_llm: Option<bool>,
     web_search_provider: Option<String>,
@@ -463,6 +472,17 @@ pub(super) async fn update_config_handler(
     if let Some(ks) = req.enable_volume_killswitch {
         cfg.policy.enable_volume_killswitch = ks;
         st.killswitch.set_enabled(ks);
+    }
+    if let Some(mode) = req.shell_approval_mode {
+        cfg.policy.shell_approval_mode = mode;
+    }
+    if let Some(patterns) = req.shell_approval_patterns {
+        cfg.policy.shell_approval_patterns = patterns.into_iter()
+            .map(|p| p.trim().to_string()).filter(|p| !p.is_empty()).collect();
+    }
+    if let Some(patterns) = req.shell_denied_patterns {
+        cfg.policy.shell_denied_patterns = patterns.into_iter()
+            .map(|p| p.trim().to_string()).filter(|p| !p.is_empty()).collect();
     }
     if let Some(fp) = req.full_auto_protect_payments {
         cfg.policy.full_auto_protect_payments = fp;

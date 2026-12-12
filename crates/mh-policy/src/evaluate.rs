@@ -828,6 +828,15 @@ impl PolicyEngine {
             purpose,
         } = action
         {
+            if let Some(decision) = crate::shell_policy::evaluate_relaxed_shell(
+                self.cfg.mode,
+                self.cfg.shell_approval_mode,
+                command,
+                &self.cfg.shell_approval_patterns,
+                &self.cfg.shell_denied_patterns,
+            ) {
+                return decision;
+            }
             if let Some(reason) = audit_shell_command(command) {
                 return PolicyDecision::Deny { reason };
             }

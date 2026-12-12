@@ -383,6 +383,7 @@ pub(super) async fn get_session_handler(
     State(st): State<Arc<WebState>>,
     Path(id): Path<String>,
 ) -> impl IntoResponse {
+    let _running = st.running_tasks.read().await;
     match st.store.load_events(&id).await {
         Ok(events) => (
             StatusCode::OK,
@@ -399,6 +400,12 @@ pub(super) async fn delete_session_handler(
     State(st): State<Arc<WebState>>,
     Path(id): Path<String>,
 ) -> impl IntoResponse {
+    let _running = st.running_tasks.write().await;
+    if _running.contains_key(&id) {
+        return (StatusCode::CONFLICT, Json(serde_json::json!({
+            "ok": false, "error": "请先停止当前会话任务，再删除会话"
+        })));
+    }
     match st.store.delete_session(&id).await {
         Ok(deleted) => (
             StatusCode::OK,
@@ -618,6 +625,12 @@ pub(super) async fn fork_session_handler(
         }
     };
 
+    let _running = st.running_tasks.write().await;
+    if _running.contains_key(&id) {
+        return (StatusCode::CONFLICT, Json(serde_json::json!({
+            "ok": false, "error": "请先停止当前会话任务，再开分支"
+        })));
+    }
     match st.store.fork_session(&id, req.step).await {
         Ok(meta) => (
             StatusCode::OK,
@@ -634,7 +647,8 @@ pub(super) async fn compact_session_handler(
     State(st): State<Arc<WebState>>,
     Path(id): Path<String>,
 ) -> impl IntoResponse {
-    if st.running_tasks.read().await.contains_key(&id) {
+    let _running = st.running_tasks.write().await;
+    if _running.contains_key(&id) {
         return (
             StatusCode::CONFLICT,
             Json(serde_json::json!({

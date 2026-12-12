@@ -287,6 +287,7 @@ public final class DaemonManager {
             "data_dir = \"" + trajDir.getAbsolutePath().replace("\\", "\\\\") + "\"\n\n" +
             "[policy]\n" +
             "mode = \"safe_gui\"\n" +
+            "shell_approval_mode = \"dangerous_only\"\n" +
             "enable_volume_killswitch = true\n" +
             "full_auto_protect_payments = true\n" +
             "extra_sensitive_keywords = []\n\n" +

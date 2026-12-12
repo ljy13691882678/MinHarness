@@ -132,6 +132,26 @@ public class MainActivity extends Activity {
             openSkillCultivate(sessionId);
         }
     };
+    private int displayedTurnIndex = 0;
+    private boolean messageEditInFlight = false;
+    private boolean chatHistoryLoading = false;
+    private LinearLayout latestUserRow;
+    private TextView latestUserBubble;
+    private final MessageActionsController messageActions = new MessageActionsController(this, io,
+        new MessageActionsController.Host() {
+            public String currentSessionId() { return activeSessionId; }
+            public boolean isRunning() { return taskRunning || taskLaunchInFlight || messageEditInFlight || chatHistoryLoading; }
+            public void onBusyChanged(boolean busy) { messageEditInFlight = busy; }
+            public void onToast(String text) { toast(text); }
+            public void onReload(String sid, String recalledText) {
+                replaySessionInChat(sid);
+                if (recalledText != null && composer != null) {
+                    composer.setInputText(recalledText);
+                    composer.focusInput();
+                }
+                refreshHistoryList();
+            }
+        });
     private boolean activeTurnHasEvents = false;
     private volatile boolean initialBootDone = false;
     private volatile boolean taskLaunchInFlight = false;
@@ -977,6 +997,8 @@ public class MainActivity extends Activity {
             return;
         }
         activeSessionId = null;
+        chatHistoryLoading = false;
+        displayedTurnIndex = 0;
         activeTurn = null;
         lastPausedTurn = null;
         activeTurnHasEvents = false;
@@ -1351,6 +1373,10 @@ public class MainActivity extends Activity {
             toast("已有任务运行中");
             return;
         }
+        if (messageEditInFlight || chatHistoryLoading) {
+            toast("正在更新对话，请稍等");
+            return;
+        }
         JSONArray composerAtts = composer != null ? composer.consumeAttachments() : new JSONArray();
         sendTaskWithPractice(task, practiceSkillId, overrideMaxSteps, composerAtts, null, null);
     }
@@ -1386,8 +1412,13 @@ public class MainActivity extends Activity {
                     .append(AttachmentHelper.formatChipLabel(attsToSend.optJSONObject(i)));
             }
         }
+        if (messageEditInFlight || chatHistoryLoading) {
+            toast("正在更新对话，请稍等");
+            return;
+        }
         showChatLayer();
-        appendUserBubble(bubbleText.toString());
+        displayedTurnIndex++;
+        appendUserBubble(bubbleText.toString(), true);
         activeTurn = appendAssistantTurn();
         activeTurnHasEvents = false;
         pendingLaunchTask = task;
@@ -1539,6 +1570,7 @@ public class MainActivity extends Activity {
         showChatLayer();
         appendUserBubble("透视当前屏幕");
         AssistantTurnView turn = appendAssistantTurn();
+        messageActions.bindAssistant(turn, activeSessionId, 0);
         turn.setRunningStatus("正在抓取当前界面元素树与截图…");
         scrollToBottom();
 
@@ -2226,6 +2258,11 @@ public class MainActivity extends Activity {
                     @Override
                     public void onOpenChannels() {
                         ChannelsSheet.show(MainActivity.this, io, MainActivity.this::toast);
+                    }
+
+                    @Override
+                    public void onOpenRootPolicy() {
+                        RootPolicySheet.show(MainActivity.this, io, MainActivity.this::toast);
                     }
 
                     @Override
@@ -3183,6 +3220,8 @@ public class MainActivity extends Activity {
             return;
         }
         activeSessionId = sessionId;
+        chatHistoryLoading = true;
+        displayedTurnIndex = 0;
         chatContainer.removeAllViews();
         recycleTrackedBitmaps();
         appliedEventKeys.clear();
@@ -3196,6 +3235,8 @@ public class MainActivity extends Activity {
             try {
                 JSONArray events = HarnessApi.loadSessionEvents(sessionId);
                 runOnUiThread(() -> {
+                    if (!sessionId.equals(activeSessionId)) return;
+                    chatHistoryLoading = false;
                     for (int i = 0; i < events.length(); i++) {
                         JSONObject ev = events.optJSONObject(i);
                         if (ev != null) applyEventToChat(ev, sessionId, true);
@@ -3203,7 +3244,10 @@ public class MainActivity extends Activity {
                     scrollToBottom();
                 });
             } catch (Exception e) {
-                runOnUiThread(() -> toast("加载历史失败: " + e.getMessage()));
+                runOnUiThread(() -> {
+                    if (sessionId.equals(activeSessionId)) chatHistoryLoading = false;
+                    toast("加载历史失败: " + e.getMessage());
+                });
             }
         });
     }
@@ -3244,10 +3288,15 @@ public class MainActivity extends Activity {
                 lastPausedTurn = null;
             }
             showChatLayer();
+            displayedTurnIndex = "session_started".equals(type) ? 1 : ev.optInt("turn_index", displayedTurnIndex + 1);
             if (isReplay || activeTurn == null) {
-                appendUserBubble(ev.optString("task"));
+                appendUserBubble(ev.optString("task"), true);
                 activeTurn = appendAssistantTurn();
             }
+            if (latestUserRow != null && latestUserBubble != null) {
+                messageActions.bindUser(latestUserRow, latestUserBubble, sessionId, displayedTurnIndex);
+            }
+            messageActions.bindAssistant(activeTurn, sessionId, displayedTurnIndex);
             activeTurnHasEvents = true;
             if (!isReplay) setTaskRunning(true);
             activeTurn.setRunningStatus("正在感知手机屏幕…");
@@ -3558,6 +3607,10 @@ public class MainActivity extends Activity {
     // === Conversational Bubble Builders ===
 
     private void appendUserBubble(String text) {
+        appendUserBubble(text, false);
+    }
+
+    private void appendUserBubble(String text, boolean editableRound) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.END);
@@ -3579,6 +3632,11 @@ public class MainActivity extends Activity {
         lp.topMargin = Theme.dp(this, 6);
         lp.bottomMargin = Theme.dp(this, 14);
         chatContainer.addView(row, lp);
+        messageActions.bindUser(row, bubble, activeSessionId, editableRound ? displayedTurnIndex : 0);
+        if (editableRound) {
+            latestUserRow = row;
+            latestUserBubble = bubble;
+        }
     }
 
     private AssistantTurnView appendAssistantTurn() {
@@ -3588,6 +3646,7 @@ public class MainActivity extends Activity {
         );
         lp.bottomMargin = Theme.dp(this, 22);
         chatContainer.addView(turn.root, lp);
+        messageActions.bindAssistant(turn, activeSessionId, displayedTurnIndex);
         return turn;
     }
 

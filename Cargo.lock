@@ -928,6 +928,7 @@ version = "0.5.2"
 dependencies = [
  "mh-android",
  "serde",
+ "serde_json",
 ]
 
 [[package]]

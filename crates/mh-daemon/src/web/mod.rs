@@ -1,5 +1,6 @@
 mod routes_ai;
 mod routes_channels;
+mod routes_conversation;
 mod routes_device;
 mod routes_remote;
 mod routes_scheduler;
@@ -251,6 +252,7 @@ pub fn router(state: Arc<WebState>) -> Router {
             post(tasks::resolve_approval_handler),
         )
         .route("/api/sessions", get(routes_workspace::list_sessions_handler))
+        .route("/api/sessions/:id/turns/edit", post(routes_conversation::edit_turn_handler))
         .route(
             "/api/sessions/prune",
             post(routes_workspace::prune_sessions_handler),

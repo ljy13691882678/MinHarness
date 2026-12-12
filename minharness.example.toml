@@ -178,6 +178,11 @@ data_dir = "./trajectories"
 [policy]
 # "observe_only" | "safe_gui" | "full_auto"
 mode = "safe_gui"
+# "dangerous_only" = routine local Root/Shell auto-run; "always" = upstream strict policy.
+shell_approval_mode = "dangerous_only"
+# Literal normalized command fragments, one string per rule; deny takes precedence.
+shell_approval_patterns = []
+shell_denied_patterns = []
 enable_volume_killswitch = true
 full_auto_protect_payments = true
 extra_sensitive_keywords = []

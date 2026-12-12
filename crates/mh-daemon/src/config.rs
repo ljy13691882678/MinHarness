@@ -2,7 +2,7 @@ use anyhow::{anyhow, Context, Result};
 use mh_android::{DevConfig, DeviceConfig, TextInputMode, TransportMode};
 use mh_core::{AgentConfig, HarnessProfile};
 use mh_model::{default_provider_profiles, ModelConfig, ProviderProfile};
-use mh_policy::{PolicyConfig, PolicyMode};
+use mh_policy::{PolicyConfig, PolicyMode, ShellApprovalMode};
 use serde::{Deserialize, Serialize};
 use std::net::{IpAddr, SocketAddr};
 use std::path::{Path, PathBuf};
@@ -176,6 +176,9 @@ impl Default for AgentConfigFile {
 #[serde(default)]
 pub struct PolicyConfigFile {
     pub mode: PolicyMode,
+    pub shell_approval_mode: ShellApprovalMode,
+    pub shell_approval_patterns: Vec<String>,
+    pub shell_denied_patterns: Vec<String>,
     pub enable_volume_killswitch: bool,
     pub full_auto_protect_payments: bool,
     pub extra_sensitive_keywords: Vec<String>,
@@ -192,6 +195,9 @@ impl Default for PolicyConfigFile {
     fn default() -> Self {
         Self {
             mode: PolicyMode::SafeGui,
+            shell_approval_mode: ShellApprovalMode::DangerousOnly,
+            shell_approval_patterns: Vec::new(),
+            shell_denied_patterns: Vec::new(),
             enable_volume_killswitch: true,
             full_auto_protect_payments: true,
             extra_sensitive_keywords: Vec::new(),
@@ -773,6 +779,9 @@ impl AppConfig {
     pub fn to_policy_config(&self) -> PolicyConfig {
         PolicyConfig {
             mode: self.policy.mode,
+            shell_approval_mode: self.policy.shell_approval_mode,
+            shell_approval_patterns: self.policy.shell_approval_patterns.clone(),
+            shell_denied_patterns: self.policy.shell_denied_patterns.clone(),
             extra_sensitive_keywords: self.policy.extra_sensitive_keywords.clone(),
             extra_sensitive_packages: self.policy.extra_sensitive_packages.clone(),
             full_auto_protect_payments: self.policy.full_auto_protect_payments,

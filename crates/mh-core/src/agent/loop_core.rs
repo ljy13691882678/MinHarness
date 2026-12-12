@@ -89,6 +89,7 @@ impl AgentRunner {
                 prev_meta.profile = eff_profile;
                 prev_meta.status = SessionStatus::Running;
                 prev_meta.updated_at = now;
+                if prev_meta.turns == 0 { prev_meta.task = task.to_string(); }
                 prev_meta.turns += 1;
                 prev_meta.model = self.model.model_name().to_string();
                 let sid = prev_meta.session_id.clone();
@@ -172,6 +173,18 @@ impl AgentRunner {
                     eff_profile,
                 )
             };
+
+        if let Err(err) = self.store.record_turn_start(task, ConversationState {
+            session_id: session_id.clone(),
+            turns: meta.turns - 1,
+            total_steps: step_offset,
+            total_prompt_tokens: meta.total_prompt_tokens,
+            total_cache_hit_tokens: meta.total_cache_hit_tokens,
+            total_completion_tokens: meta.total_completion_tokens,
+            messages: strip_images_for_checkpoint(&sanitize_tool_call_history(&messages)),
+        }).await {
+            warn!(error = %err, "failed to record turn snapshot; message editing may be unavailable");
+        }
 
         let tools = build_tools_with_flags(ToolBuildFlags {
             profile: effective_profile,
@@ -785,6 +798,12 @@ impl AgentRunner {
             },
         )
         .await;
+
+        if let Ok(state) = self.store.load_conversation_state(session_id).await {
+            if let Err(err) = self.store.record_turn_end(&state).await {
+                warn!(error = %err, "failed to finish turn snapshot");
+            }
+        }
 
         // Enforce automatic retention policy (max_sessions & 512MB ceiling)
         if self.cfg.max_sessions > 0 {

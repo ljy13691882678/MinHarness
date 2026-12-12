@@ -1,0 +1,14 @@
+Baseline commit: b2f0f3a6428776d24a267eb8ca105e91375302d7
+Original ZIP SHA-256: 1bbe7c7b3eb6b691e06dbc72b385853bb67e427c22af9566948d78f286558507
+Policy isolation: 30 passed; 0 failed
+Storage + actual Axum 0.7.9 handler isolation: 5 passed; 0 failed
+Whole Rust tree syntax: 93 .rs files parsed
+TOML syntax: Cargo.toml / Cargo.lock / crates/mh-policy/Cargo.toml parsed
+Java 11: 32 application source files + real generated resources/shim -> 112 .class files
+aapt2 resource compile/link and D8: passed
+Front-end DEX SHA-256 (verification only, not an APK):
+4ab0cb7477b5040c42c2b19d059ae634ecaf437578fabe6ec36e8886b3b25a6c  ../validation-tools/final-java-dex/classes.dex
+Full cargo workspace and full ARM64/APK build: pending prerequisites
+Public isolation runner: Rust Playground stable; rustc 1.100.1; dependency cache differs from Cargo.lock
+Full authentication/config endpoint integration test added to crates/mh-daemon/src/web/tests.rs; not executed locally.
+No installation, no daemon replacement, no Root command execution on the target app.

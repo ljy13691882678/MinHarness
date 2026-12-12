@@ -13,6 +13,10 @@
 
 </div>
 
+> **本地定制版**：默认常规 Root/Shell 自动执行、危险命令逐次审批，新增消息长按复制/撤回/删除/分支。
+> 配置、构建与实际验证范围见 [Root 与消息操作说明](docs/ROOT_AND_MESSAGES.md)。
+> 原版发布下载链接仍指向上游；本定制版的 APK 由自己的 Actions 工作流构建。
+
 ## 核心特性
 
 - **异构快慢模型路由（`planner_model` / `executor_model` / `vision_model`）与 Set-of-Mark（SoM）视觉标注**：

@@ -2319,3 +2319,70 @@ async fn vdisplay_screenshot_preview_query_params_and_states() {
 
     let _ = std::fs::remove_dir_all(&tmp);
 }
+
+#[tokio::test]
+async fn custom_shell_config_and_conversation_edit_http_contract() {
+    use mh_core::{ConversationState, HarnessEvent, SessionMeta, SessionStatus};
+    use mh_model::ChatMessage;
+    use mh_policy::{PolicyDecision, ShellApprovalMode};
+    let root = std::env::temp_dir().join(format!("mh_custom_edit_{}", uuid::Uuid::new_v4()));
+    let store = TrajectoryStore::new(&root);
+    let st = WebState::new(AppConfig::default(), root.join("config.toml"), "edit_test_token".into(),
+        Arc::new(DummyDevice), store.clone(), SkillStore::new(root.join("skills")));
+    let app = router(st.clone());
+    let request = |sid: &str, operation: &str, auth: bool| {
+        let mut builder = Request::builder().method("POST")
+            .uri(format!("/api/sessions/{}/turns/edit", sid))
+            .header(header::CONTENT_TYPE, "application/json");
+        if auth { builder = builder.header(header::AUTHORIZATION, "Bearer edit_test_token"); }
+        builder.body(Body::from(serde_json::json!({"turn":1,"operation":operation}).to_string())).unwrap()
+    };
+    assert_eq!(app.clone().oneshot(request("s", "recall", false)).await.unwrap().status(), StatusCode::UNAUTHORIZED);
+    let config_response = app.clone().oneshot(Request::builder().method("POST").uri("/api/config")
+        .header(header::AUTHORIZATION, "Bearer edit_test_token")
+        .header(header::CONTENT_TYPE, "application/json")
+        .body(Body::from(r#"{"shell_approval_mode":"dangerous_only","shell_approval_patterns":[" setprop persist.demo "],"shell_denied_patterns":[" blocked_fragment "]}"#)).unwrap()).await.unwrap();
+    assert_eq!(config_response.status(), StatusCode::OK);
+    let policy_config = st.cfg.read().await.to_policy_config();
+    assert_eq!(policy_config.shell_approval_mode, ShellApprovalMode::DangerousOnly);
+    assert_eq!(policy_config.shell_approval_patterns, vec!["setprop persist.demo"]);
+    let policy = mh_policy::PolicyEngine::new(policy_config);
+    assert_eq!(policy.evaluate(&GuiAction::Shell { command:"id".into(), as_root:true, purpose:None },
+        &UiSnapshot::empty_unobserved()), PolicyDecision::Allow);
+    let now = chrono::Utc::now();
+    store.init_session(&SessionMeta { session_id:"s".into(),task:"round one".into(),model:"mock".into(),
+        status:SessionStatus::Completed,summary:"done".into(),created_at:now,updated_at:now,turns:1,total_steps:1,
+        total_prompt_tokens:0,total_cache_hit_tokens:0,total_completion_tokens:0,profile:Default::default(),
+        parent_session_id:None,forked_from_step:None,role_call_counts:Default::default(),model_call_counts:Default::default()
+    }).await.unwrap();
+    store.append_event(&TrajectoryStore::make_event("s", HarnessEvent::TurnStarted {
+        turn_index:1,task:"round one".into() })).await.unwrap();
+    let mut state = ConversationState { session_id:"s".into(),turns:0,total_steps:0,total_prompt_tokens:0,
+        total_cache_hit_tokens:0,total_completion_tokens:0,messages:vec![ChatMessage::system("immutable")] };
+    store.record_turn_start("round one",state.clone()).await.unwrap();
+    state.turns=1;state.total_steps=1;state.messages.push(ChatMessage::user("round one"));
+    store.save_conversation_state(&state).await.unwrap();store.record_turn_end(&state).await.unwrap();
+    assert_eq!(app.clone().oneshot(request("s", "unknown", true)).await.unwrap().status(),StatusCode::BAD_REQUEST);
+    assert_eq!(app.clone().oneshot(request("s.x", "delete", true)).await.unwrap().status(),StatusCode::BAD_REQUEST);
+    let (tx,_rx) = tokio::sync::mpsc::unbounded_channel();
+    st.running_tasks.write().await.insert("s".into(), super::state::ActiveTask {
+        session_id:"s".into(),task:"running".into(),cancel:CancellationToken::new(),steer_tx:tx,
+        started_at:now,virtual_display:false,exclusive_gui:false,gui_lane:super::state::GuiLane::None,
+    });
+    assert_eq!(app.clone().oneshot(request("s", "recall", true)).await.unwrap().status(),StatusCode::CONFLICT);
+    st.running_tasks.write().await.clear();
+    let fork = app.clone().oneshot(request("s", "fork", true)).await.unwrap();
+    assert_eq!(fork.status(),StatusCode::OK);
+    let body = axum::body::to_bytes(fork.into_body(),100_000).await.unwrap();
+    let fork:serde_json::Value = serde_json::from_slice(&body).unwrap();
+    let child = fork["session_id"].as_str().unwrap();
+    assert_ne!(child,"s");
+    let recalled = app.clone().oneshot(request("s", "recall", true)).await.unwrap();
+    assert_eq!(recalled.status(),StatusCode::OK);
+    let body = axum::body::to_bytes(recalled.into_body(),100_000).await.unwrap();
+    assert_eq!(serde_json::from_slice::<serde_json::Value>(&body).unwrap()["recalled_text"],"round one");
+    assert_eq!(store.read_meta("s").await.unwrap().turns,0);
+    assert_eq!(app.oneshot(request(child, "delete", true)).await.unwrap().status(),StatusCode::OK);
+    assert_eq!(store.read_meta(child).await.unwrap().turns,0);
+    tokio::fs::remove_dir_all(root).await.unwrap();
+}

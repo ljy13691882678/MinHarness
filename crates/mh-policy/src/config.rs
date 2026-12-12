@@ -30,6 +30,14 @@ pub enum PolicyDecision {
     Deny { reason: String },
 }
 
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum ShellApprovalMode {
+    #[default]
+    DangerousOnly,
+    Always,
+}
+
 fn default_true() -> bool {
     true
 }
@@ -69,6 +77,13 @@ pub fn default_privacy_blocked_packages() -> Vec<String> {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PolicyConfig {
     pub mode: PolicyMode,
+    /// DangerousOnly automatically executes routine local shell commands.
+    #[serde(default)]
+    pub shell_approval_mode: ShellApprovalMode,
+    #[serde(default)]
+    pub shell_approval_patterns: Vec<String>,
+    #[serde(default)]
+    pub shell_denied_patterns: Vec<String>,
     #[serde(default)]
     pub extra_sensitive_keywords: Vec<String>,
     #[serde(default)]
@@ -100,6 +115,9 @@ impl Default for PolicyConfig {
     fn default() -> Self {
         Self {
             mode: PolicyMode::SafeGui,
+            shell_approval_mode: ShellApprovalMode::DangerousOnly,
+            shell_approval_patterns: Vec::new(),
+            shell_denied_patterns: Vec::new(),
             extra_sensitive_keywords: Vec::new(),
             extra_sensitive_packages: Vec::new(),
             full_auto_protect_payments: true,

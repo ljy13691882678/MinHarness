@@ -1,0 +1,19 @@
+12-12 20:53:13.665  9365  9365 I dalvikvm: heap.cc:570 Using generational CollectorTypeCMC GC.
+12-12 20:53:13.670  9365  9365 I dalvikvm: runtime.cc:4134 isSwordfishLaunchAppEnabled_ 1 isSwordfishInstallAppEnabled_ 1
+12-12 20:53:13.711  9365  9365 I dalvikvm: runtime.cc:4134 isSwordfishLaunchAppEnabled_ 1 isSwordfishInstallAppEnabled_ 1
+12-12 20:53:13.711  9365  9365 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-12 20:53:13.779  9365  9365 E dalvikvm: createInstance(64bit) : createExtendedFactory
+12-12 20:53:13.781  9365  9365 E dalvikvm: createInstance(64bit) : createExtendedFactory
+12-12 20:53:13.781  9365  9365 E dalvikvm: Opened libinputextensionsimpl.so
+12-12 20:53:13.781  9365  9365 E dalvikvm: Opened libinputextensionsimpl.so
+12-12 20:53:13.781  9365  9365 E libEGL  : No entry found in platform lookup table for eglSurfaceAttribMTK
+12-12 20:53:13.789  9365  9365 D OplusUtils: OplusUtils [85]: 
+12-12 20:53:13.797  9365  9365 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-12 20:53:13.797  9365  9365 D dalvikvm: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/10/icu") succeeded. 
+12-12 20:53:13.797  9365  9365 D dalvikvm: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt78l.dat
+12-12 20:53:13.798  9365  9365 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-12 20:53:13.798  9365  9365 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-12 20:53:13.806  9365  9365 I dalvikvm: thread.cc:5544 Priority-to-niceness mapping: 19, 16, 13, 10, 0, -2, -4, -5, -6, -8
+12-12 20:53:14.033  9365  9369 I dalvikvm: jit.cc:593 Compiler allocated 4144KB to compile void com.android.tools.r8.internal.Vd.a(com.android.tools.r8.internal.DX, com.android.tools.r8.internal.di, int)
+12-12 20:53:14.102  9365  9404 D nativeloader: Load libjavacrypto.so using APEX ns com_android_conscrypt for caller /apex/com.android.conscrypt/javalib/conscrypt.jar: ok
+12-12 20:53:14.224  9365  9409 W dalvikvm: monitor.cc:1356 Monitor::Inflate: Install failed 0xa211238

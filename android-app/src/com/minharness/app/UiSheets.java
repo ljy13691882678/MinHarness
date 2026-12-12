@@ -108,6 +108,7 @@ public final class UiSheets {
         void onOpenMcpAndSdk();
         void onOpenRemoteHosts();
         void onOpenChannels();
+        void onOpenRootPolicy();
         void onOpenServerPortSettings();
         void onOpenPrivacyWebSettings();
         void onOpenKvm();
@@ -361,6 +362,14 @@ public final class UiSheets {
             cb.onOpenChannels();
         });
         addWithTopMargin(body, channelsRow, 8);
+
+        View rootPolicyRow = makeActionRow(ctx, "Root 与 Shell 审批策略",
+            "常规指令自动执行 · 危险指令逐次审批 · 自定义驳回规则");
+        rootPolicyRow.setOnClickListener(v -> {
+            host.dialog.dismiss();
+            cb.onOpenRootPolicy();
+        });
+        addWithTopMargin(body, rootPolicyRow, 8);
 
         View portRow = makeActionRow(
             ctx,

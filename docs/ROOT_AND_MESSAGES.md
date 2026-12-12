@@ -1,0 +1,107 @@
+# 本地 Root 自动执行与消息长按菜单
+
+基线：`givsk983/MinHarness`，`main` 源码 ZIP 注释中的 commit 为
+`b2f0f3a6428776d24a267eb8ca105e91375302d7`。保留上游版本元信息 `0.5.2 / versionCode=7`。
+
+## Root / Shell 策略
+
+默认 `shell_approval_mode = "dangerous_only"`，覆盖 `safe_gui` 和 `full_auto` 下的本机
+`shell` 及 `job_start(kind="shell")`。普通查询和未命中规则的常规写入直接执行。
+
+- `id`、`getprop`、`dumpsys battery`、只读系统参数查询、普通目录创建/文件复制等自动放行。
+- 删除、清应用数据、刷写/格式化、重启、关闭 SELinux、系统关键目录写入、脚本解释器执行、
+  `find -delete/-exec` 等命中规则后走现有批准/驳回卡片。
+- 危险命令使用 `Critical` 等级，逐次确认；先前的“本会话允许”不会代替这次确认。
+- 自定义驳回片段优先于自定义审批片段及内置规则。
+- `observe_only` 保持禁止 Shell 执行。
+- `always` 恢复上游严格模式：原有逐次审批与硬拦截继续生效。
+
+设置入口：**设置 → Root 与 Shell 审批策略**。
+
+```toml
+[policy]
+mode = "safe_gui"
+shell_approval_mode = "dangerous_only"
+shell_approval_patterns = ["setprop persist.demo"]
+shell_denied_patterns = ["pm clear com.example.important"]
+```
+
+规则是忽略大小写、归一化引号/反斜杠/空格后的**字面片段匹配**，不是正则。
+设置页每行一条；清空自定义规则仅清空额外规则，内置危险规则继续保留。
+运行中任务使用启动时的策略快照，新设置从下一次任务起生效。
+
+这是静态启发式风险判断，不是完整 Shell 解释器。变量拼接、未知二进制、动态生成的脚本等
+可能超出静态识别范围。内置规则集中在 `crates/mh-policy/src/shell_policy.rs`，便于维护。
+
+本次只调整应用内部本机 Shell 审批；支付/GUI、SSH、隐私、联网策略保持原样。
+KernelSU/Magisk 等 Root 管理器的首次授权及其授权期限，仍由管理器控制。
+
+## 长按消息
+
+用户输入和助手答复长按后可选择：
+
+1. **复制**：复制当前消息全文，运行中也可使用。
+2. **撤回并编辑**：移除选中回合及后续回合，并将该轮原始输入文本放回输入框。
+3. **删除此轮及后续**：同步移除消息、AI 上下文及后续回合/步骤检查点。
+4. **从此处开分支**：以该回合结束时的上下文创建新会话并切换过去，原会话保留。
+
+编辑按**完整回合**处理，避免拆断 assistant tool-call 与 tool-result 配对。
+撤回会恢复系统提示词和该轮之前的真实上下文；它不会执行设备操作的反向命令。
+截图、附件、溢出输出沿用原有会话资产留存策略；整个会话删除/留存清理时一并清理。
+撤回放回的是输入文本，附件按需重新选择。
+
+透视当前屏幕等本地临时消息只显示复制，避免错误编辑前一个真实回合。
+任务运行、消息编辑或历史加载期间，编辑入口/发送入口进行互斥检查；服务端同时以任务锁
+保护编辑、删除会话、旧版分支和压缩接口。
+
+旧版本历史优先用现有回合快照；缺少新快照时，从持久化起始事件和精确步骤检查点重建边界。
+缺少精确边界时保留原记录并返回原因，不从显示文本猜测上下文。
+
+接口：
+
+```http
+POST /api/sessions/<session_id>/turns/edit
+Authorization: Bearer <existing_daemon_token>
+Content-Type: application/json
+
+{"turn": 2, "operation": "recall"}
+```
+
+`operation` 支持 `recall`、`delete`、`fork`；`turn` 从 1 开始。
+运行中返回 `409`；非法参数/缺少边界返回 `400`；走现有 API 鉴权和 CSRF 中间件。
+
+## 构建
+
+保持零 Gradle / 零 AndroidX。新增的 `serde_json` 仅为 `mh-policy` 测试依赖，复用 workspace
+现有版本；生产代码没有新增外部依赖。
+
+```bash
+cargo test --workspace --locked
+bash scripts/build-apk.sh --rebuild-rust
+```
+
+仓库新增 `.github/workflows/custom-apk.yml`，可在自己的仓库 Actions 中运行
+**Custom APK - Root policy and message actions → Run workflow**。
+它安装 SDK 36、NDK 27，运行完整 Rust 测试，再使用上游脚本重编 Rust + APK，上传
+`MinHarness-custom-apk` artifact（APK、测试/构建日志、SHA-256）。
+
+工作流沿用上游本地 debug 签名流程，生成的 APK 与既有安装包之间的覆盖安装取决于签名匹配。
+源码包不包含签名私钥、API Key、用户配置或聊天数据。
+
+## 已验证与待验证
+
+本次实际执行：
+
+- 真实策略源码和 Android 值类型组成的隔离 Rust 测试：**30 passed**。
+- 真实对话存储、分支源码和真实 Axum 0.7.9 handler 的隔离测试：**5 passed**。
+  覆盖回合撤回、旧历史重建、原会话不变、分支状态、事件/检查点一致性、HTTP 参数校验和运行中 `409`。
+- 全部原生 Java 源码（含真实 Xposed shim 与 aapt2 生成的 `R.java`）Java 11 编译通过。
+- aapt2 资源编译/链接通过，全部 Java 字节码 D8 转换通过。
+
+Rust 隔离测试通过公共 Rust Playground 执行，依赖缓存版本与项目 lockfile 不完全相同，
+不是 `cargo test --workspace` 的替代验收。完整 daemon 的鉴权/config 集成回归测试已追加至
+`crates/mh-daemon/src/web/tests.rs`，随完整 workspace 测试执行。
+
+当前手机普通 Shell 缺少可直接执行的 `cargo` 和完整 NDK 构建环境；完整 workspace 测试、
+修改版 ARM64 Rust daemon、完整 APK、安装/真机交互测试仍待完整构建环境验证。
+本地生成的 `classes.dex` 仅是前端编译验证产物，不代表可交付的完整修改版 APK。

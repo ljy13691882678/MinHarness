@@ -1,5 +1,6 @@
 pub mod agent;
 pub mod compaction;
+mod conversation_edit;
 pub mod events;
 pub mod jobs;
 pub mod mcp_client;

@@ -822,6 +822,14 @@ public final class HarnessApi {
         return postJson("/api/sessions/" + enc + "/fork", body, 8000);
     }
 
+    public static JSONObject editSessionTurn(String sessionId, int turn, String operation) throws Exception {
+        JSONObject body = new JSONObject();
+        body.put("turn", turn);
+        body.put("operation", operation);
+        String enc = URLEncoder.encode(sessionId, "UTF-8");
+        return postJson("/api/sessions/" + enc + "/turns/edit", body, 15000);
+    }
+
     public static JSONObject compactSession(String sessionId) throws Exception {
         String enc = URLEncoder.encode(sessionId, "UTF-8");
         return postJson("/api/sessions/" + enc + "/compact", new JSONObject(), 20000);

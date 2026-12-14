@@ -1,0 +1,37 @@
+
+running 32 tests
+test legacy_tests::allows_virtual_display_forensics_and_inspect_with_observe_guard ... ok
+test legacy_tests::audits_skill_persistence_and_blocks_destructive_skills ... ok
+test legacy_tests::allows_readonly_probe_and_gates_ksu_install ... ok
+test legacy_tests::blocks_payment_tap_in_safe_gui_and_default_full_auto ... ok
+test legacy_tests::blocks_obfuscated_shell_bypasses ... ok
+test legacy_tests::classifies_readonly_vs_mutating_shell_and_avoids_command_dump_in_reason ... ok
+test legacy_tests::enforces_dev_tool_policy_across_all_modes ... ok
+test legacy_tests::enforces_jobs_subagent_and_mcp_client_policy ... ok
+test legacy_tests::enforces_kvm_and_pilot_policy_across_all_modes ... ok
+test legacy_tests::enforces_spill_and_memory_policy_guardrails ... ok
+test legacy_tests::guards_sensitive_open_uri_and_unsafe_ksu_scripts ... ok
+test legacy_tests::m2_privacy_wildcard_matching_and_web_search_policy ... ok
+test legacy_tests::m2_ssrf_blocks_cgnat_documentation_and_ipv6_ula_sites ... ok
+test legacy_tests::m2_validate_url_handles_tricky_authorities_and_ports ... ok
+test legacy_tests::m3_v06_enforces_calendar_contacts_and_local_docs_policy ... ok
+test legacy_tests::m4_v06_enforces_scheduler_policy_and_prompt_audit ... ok
+test legacy_tests::m2_ssrf_blocks_loopback_private_obfuscated_and_bad_schemes ... ok
+test legacy_tests::m6_contacts_search_rejects_control_whitespace_only_queries ... ok
+test legacy_tests::m2_privacy_blocked_packages_and_pii_redaction ... ok
+test legacy_tests::m6_local_docs_custom_allowlist_and_case_insensitive_secret_denial ... ok
+test legacy_tests::m2_ssh_policy_audits_destructive_gates_writes_and_allows_readonly_scopes ... ok
+test legacy_tests::m6_policy_config_defaults_and_custom_personal_data_toggles ... ok
+test legacy_tests::m6_scheduler_delete_mode_gating ... ok
+test legacy_tests::m6_local_docs_search_blocks_forbidden_subdir_in_all_modes ... ok
+test shell_policy::tests::old_config_defaults_to_explicit_list_instead_of_broad_root_heuristics ... ok
+test legacy_tests::m6_scheduler_upsert_audits_name_and_prompt_for_secrets ... ok
+test shell_policy::tests::typed_local_root_actions_do_not_keep_hidden_per_call_prompts ... ok
+test shell_policy::tests::explicit_rules_and_observe_only_are_preserved ... ok
+test shell_policy::tests::storage_wipes_and_background_shell_require_individual_approval ... ok
+test shell_policy::tests::ordinary_root_is_unconditionally_allowed_in_both_execution_modes ... ok
+test storage_wipe::tests::ordinary_root_operations_and_literal_examples_do_not_match ... ok
+test storage_wipe::tests::only_listed_whole_data_or_storage_operations_match ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

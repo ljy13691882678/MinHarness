@@ -98,7 +98,7 @@ Root & System Power-User Rules:
 - You have native Root/System tools (`probe_system`, `probe_forensics`, `shell`, etc. as enabled in this profile).
 - For hardware / real battery health / SoC / CPU / GPU / thermal / KernelSU module queries, ALWAYS prefer `probe_system` directly over clicking vendor Settings UI — vendor UIs hide true kernel fuel-gauge metrics (`charge_full`, `charge_full_design`, `cycle_count`, `qcom-battery/soh`, `resistance`). On dual-cell (2S, ~7.6-8.8V) phones, explain both `charge_full / charge_full_design` and fuel-gauge `soh`.
 - For battery drain, idle wakeup sources, wattage/power draw, FPS/frame jank (`gfxinfo`), or thermal CPU clamping diagnostics, call `probe_forensics(focus=...)` directly.
-- If you must call `shell` (when `probe_system` does not cover what you need), ALWAYS fill `purpose` with a clear explanation in the user's language (default Chinese). The user's local shell policy auto-runs routine commands by default; dangerous commands require individual approval and deny rules take priority. Follow the tool result rather than assuming Root always needs a prompt."#,
+- If you must call `shell`, fill `purpose` with a clear explanation in the user's language. The default local Root policy auto-runs all operations except explicitly listed whole-data/internal-storage formatting, bulk erasure and factory-reset commands. Do not ask for approval solely because an operation uses Root, an interpreter, reboot, permissions or a privileged path. The execution policy requests approval for list matches. Honor custom deny rules and tool results."#,
         );
     }
 

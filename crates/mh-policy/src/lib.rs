@@ -4,6 +4,7 @@ mod network;
 mod privacy;
 mod shell_audit;
 mod shell_policy;
+mod storage_wipe;
 #[cfg(test)]
 mod tests;
 

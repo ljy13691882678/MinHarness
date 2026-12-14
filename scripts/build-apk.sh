@@ -263,7 +263,12 @@ cp "$RUST_BIN" "$BUILD_DIR/apk_stage/lib/arm64-v8a/libminharness.so"
 echo "[5/6] Zipaligning APK (16 KB .so page alignment)..."
 "$BUILD_TOOLS/zipalign" -f -P 16 4 "$BUILD_DIR/unaligned.apk" "$BUILD_DIR/aligned.apk"
 
-KEYSTORE="$ROOT_DIR/.tools/minharness-debug.keystore"
+KEYSTORE="${MINHARNESS_SIGNING_KEYSTORE:-$ROOT_DIR/.tools/minharness-debug.keystore}"
+if [[ -n "${MINHARNESS_SIGNING_KEYSTORE:-}" && ! -f "$KEYSTORE" ]]; then
+  echo "ERROR: Configured signing keystore is missing; refusing to generate a different update identity" >&2
+  exit 1
+fi
+mkdir -p "$(dirname "$KEYSTORE")"
 if [[ ! -f "$KEYSTORE" ]]; then
   echo "Generating local debug signing keystore..."
   "$JAVA_HOME/bin/keytool" -genkeypair -v \
@@ -276,11 +281,16 @@ fi
 
 echo "[6/6] Signing APK with apksigner..."
 OUT_APK="$DIST_DIR/MinHarness.apk"
+SIGN_STORE_PASS="pass:android"
+SIGN_KEY_PASS="pass:android"
+if [[ -n "${MINHARNESS_STORE_PASSWORD_FILE:-}" ]]; then SIGN_STORE_PASS="file:$MINHARNESS_STORE_PASSWORD_FILE"; fi
+if [[ -n "${MINHARNESS_KEY_PASSWORD_FILE:-}" ]]; then SIGN_KEY_PASS="file:$MINHARNESS_KEY_PASSWORD_FILE"; fi
 "$BUILD_TOOLS/apksigner" sign \
   --ks "$KEYSTORE" \
-  --ks-pass pass:android \
-  --key-pass pass:android \
-  --ks-key-alias minharness \
+  --ks-type "${MINHARNESS_SIGNING_KEYSTORE_TYPE:-PKCS12}" \
+  --ks-pass "$SIGN_STORE_PASS" \
+  --key-pass "$SIGN_KEY_PASS" \
+  --ks-key-alias "${MINHARNESS_SIGNING_KEY_ALIAS:-minharness}" \
   --out "$OUT_APK" \
   "$BUILD_DIR/aligned.apk"
 

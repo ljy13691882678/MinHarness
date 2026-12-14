@@ -62,15 +62,43 @@ jobs:
           set -euo pipefail
           mkdir -p validation
           cargo test --workspace --locked 2>&1 | tee validation/workspace-tests.log
+      - name: Restore fixed APK signing identity
+        if: github.event_name != 'pull_request'
+        shell: bash
+        env:
+          SIGNING_KEYSTORE_B64: ${{ secrets.MINHARNESS_SIGNING_KEYSTORE_B64 }}
+          STORE_PASSWORD: ${{ secrets.MINHARNESS_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.MINHARNESS_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.MINHARNESS_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$SIGNING_KEYSTORE_B64" && test -n "$STORE_PASSWORD" && test -n "$KEY_PASSWORD"
+          test -n "$KEY_ALIAS"
+          SIGN_DIR="$RUNNER_TEMP/minharness-signing"
+          mkdir -p "$SIGN_DIR"
+          printf '%s' "$SIGNING_KEYSTORE_B64" | base64 --decode > "$SIGN_DIR/stable.p12"
+          printf '%s' "$STORE_PASSWORD" > "$SIGN_DIR/store-password"
+          printf '%s' "$KEY_PASSWORD" > "$SIGN_DIR/key-password"
+          echo "MINHARNESS_SIGNING_KEYSTORE=$SIGN_DIR/stable.p12" >> "$GITHUB_ENV"
+          echo "MINHARNESS_STORE_PASSWORD_FILE=$SIGN_DIR/store-password" >> "$GITHUB_ENV"
+          echo "MINHARNESS_KEY_PASSWORD_FILE=$SIGN_DIR/key-password" >> "$GITHUB_ENV"
+          echo "MINHARNESS_SIGNING_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
       - name: Build APK including the modified Rust daemon
+        if: github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p .tools validation
           bash scripts/build-apk.sh --rebuild-rust 2>&1 | tee validation/apk-build.log
-          "$ANDROID_BUILD_TOOLS/apksigner" verify --verbose dist/MinHarness.apk | tee validation/apk-signature.log
+          "$ANDROID_BUILD_TOOLS/apksigner" verify --verbose --print-certs dist/MinHarness.apk | tee validation/apk-signature.log
+          grep -q 'Signer #1 certificate SHA-256 digest: 6dc1fafbf5974a925f102154cc6a4c609546ee9a3fc736c3eef7f7a5ebbc4ba4' validation/apk-signature.log
           "$ANDROID_BUILD_TOOLS/zipalign" -c -P 16 4 dist/MinHarness.apk
           sha256sum dist/MinHarness.apk target/aarch64-linux-android/release/minharness > validation/SHA256SUMS.txt
+      - name: Remove signing files from temporary runner storage
+        if: always()
+        shell: bash
+        run: rm -rf "$RUNNER_TEMP/minharness-signing"
       - name: Upload APK and validation logs
         if: always()
         uses: actions/upload-artifact@v4

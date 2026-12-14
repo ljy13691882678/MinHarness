@@ -486,7 +486,7 @@ pub fn build_tools_with_flags(flags: ToolBuildFlags) -> Vec<ToolDefinition> {
     if profile.include_root_shell(include_shell) {
         tools.push(tool(
             "shell",
-            "Run a custom Android shell command when specialized tools do not cover the query. Default policy auto-runs routine Root/Shell commands and requests per-call approval for dangerous commands; user deny rules take precedence, and strict mode restores upstream approvals. ALWAYS provide a concise Chinese `purpose` explaining what the command reads or modifies.",
+            "Run a custom Android shell command. In default dangerous_only mode all local Root/Shell operations auto-run except an explicit approval list for whole-data/internal-storage formatting, bulk erasure and factory reset. Root privilege, scripts, reboot, chmod and ordinary system writes never trigger approval on their own. User custom rules take precedence. ALWAYS provide a concise Chinese purpose.",
             json!({
                 "type": "object",
                 "properties": {

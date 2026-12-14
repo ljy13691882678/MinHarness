@@ -35,9 +35,10 @@ final class RootPolicySheet {
         int pad = Theme.dp(activity, 18);
         body.setPadding(pad, pad, pad, pad);
         TextView info = new TextView(activity);
-        info.setText("常规 Root / Shell 指令自动执行；删除、清数据、刷写、重启、系统路径写入及脚本执行等逐次询问。\n"
-            + "规则为忽略大小写的字面片段，每行一条；驳回规则优先。仅影响本机 Shell，保留 GUI 和 SSH 的原有审批。"
-            + "静态规则按命令文本判断，复杂脚本请逐次确认。保存后从下一次任务生效。");
+        info.setText("本机 Root 操作一律自动执行，仅清单中的整片数据破坏操作审批：格式化/清空 data、内部存储、恢复出厂。\n"
+            + "su、脚本执行、重启、改权限、系统写入、清单个应用、模块管理等均自动放行。"
+            + "额外规则为每行一条字面片段，驳回优先。GUI/SSH 的独立规则保持原样。"
+            + "规则仅检查可见命令文本，未知脚本内部行为不作推测；下次任务生效。");
         info.setTextColor(Theme.TEXT);
         body.addView(info);
         CheckBox strict = new CheckBox(activity);

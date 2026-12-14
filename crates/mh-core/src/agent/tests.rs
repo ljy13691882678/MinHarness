@@ -972,7 +972,10 @@ async fn phase2_todo_options_session_scope_and_action_cards() {
         Arc::new(Phase2MockModel {
             step: AtomicUsize::new(0),
         }),
-        Arc::new(PolicyEngine::new(PolicyConfig::default())),
+        Arc::new(PolicyEngine::new(PolicyConfig {
+            shell_approval_mode: mh_policy::ShellApprovalMode::Always,
+            ..Default::default()
+        })),
         store.clone(),
         approvals,
         tx,

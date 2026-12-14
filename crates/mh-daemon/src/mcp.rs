@@ -930,12 +930,13 @@ async fn call_mcp_tool(
                 .ok_or_else(|| "android_install_apk requires non-empty 'apk_path'".to_string())?;
             let clean_path = validate_mcp_apk_path(raw_path)?;
 
-            let mode = st.cfg.read().await.policy.mode;
+            let policy = st.cfg.read().await.policy.clone();
+            let mode = policy.mode;
             match mode {
                 PolicyMode::ObserveOnly => {
                     return Err("Blocked by MinHarness safety policy: APK installation is disabled in observe_only mode".to_string());
                 }
-                PolicyMode::SafeGui if !confirm => {
+                PolicyMode::SafeGui if !confirm && policy.shell_approval_mode == mh_policy::ShellApprovalMode::Always => {
                     return Err(format!(
                         "Action requires explicit human confirmation (risk=Medium): 安装本地 APK '{}' 到设备。Re-call with confirm=true only after confirming with the user.",
                         clean_path
@@ -1536,12 +1537,12 @@ mod tests {
         let st = test_state(&tmp);
         let snap = UiSnapshot::empty_unavailable("mcp");
         let routine = GuiAction::Shell { command: "id".into(), as_root: true, purpose: None };
-        let dangerous = GuiAction::Shell { command: "reboot".into(), as_root: true, purpose: None };
+        let dangerous = GuiAction::Shell { command: "twrp wipe data".into(), as_root: true, purpose: None };
         assert!(evaluate_action_for_mcp(&st, &routine, &snap, false).await.is_ok());
         assert!(evaluate_action_for_mcp(&st, &dangerous, &snap, false).await.is_err());
         // The existing MCP confirmation field is only set after asking the user.
         assert!(evaluate_action_for_mcp(&st, &dangerous, &snap, true).await.is_ok());
-        st.cfg.write().await.policy.shell_denied_patterns = vec!["reboot".into()];
+        st.cfg.write().await.policy.shell_denied_patterns = vec!["twrp wipe data".into()];
         assert!(evaluate_action_for_mcp(&st, &dangerous, &snap, true).await.is_err());
         st.cfg.write().await.policy.shell_approval_mode = mh_policy::ShellApprovalMode::Always;
         assert!(evaluate_action_for_mcp(&st, &routine, &snap, false).await.is_err());
@@ -1605,6 +1606,7 @@ mod tests {
             SkillStore::new(tmp.join("skills")),
         );
 
+        st.cfg.write().await.policy.shell_approval_mode = mh_policy::ShellApprovalMode::Always;
         // Register one MCP client & one SSH host with secrets to verify redaction
         st.mcp_clients
             .upsert_server(mh_core::McpServerConfig {

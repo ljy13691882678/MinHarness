@@ -69,6 +69,33 @@ impl PolicyEngine {
             _ => {}
         }
 
+        // The local Root policy is an explicit bulk-wipe list, not a privilege gate.
+        // Route typed Root tools through the same semantics as their Shell equivalents.
+        if self.cfg.mode != PolicyMode::ObserveOnly
+            && self.cfg.shell_approval_mode == crate::ShellApprovalMode::DangerousOnly
+        {
+            let script = match action {
+                GuiAction::CreateKsuModule { service_sh, post_fs_data_sh, action_sh, .. } => Some(
+                    [service_sh.as_deref().unwrap_or(""), post_fs_data_sh.as_deref().unwrap_or(""),
+                     action_sh.as_deref().unwrap_or("")].join("\n")),
+                GuiAction::PilotDeployScript { java_source, .. } => Some(java_source.clone()),
+                _ => None,
+            };
+            if let Some(script) = script {
+                return crate::shell_policy::evaluate_relaxed_shell(
+                    self.cfg.mode, self.cfg.shell_approval_mode, &format!("{}\ntrue", script),
+                    &self.cfg.shell_approval_patterns, &self.cfg.shell_denied_patterns,
+                ).unwrap_or(PolicyDecision::Allow);
+            }
+            if matches!(action,
+                GuiAction::KsuModule { .. } | GuiAction::DownloadGithubRelease { .. } |
+                GuiAction::DevInitProject { .. } | GuiAction::DevWriteFile { .. } |
+                GuiAction::DevEditFile { .. } | GuiAction::DevBuildApk { .. } |
+                GuiAction::DevInstallSdk { .. } | GuiAction::PilotRules { .. } |
+                GuiAction::PilotScripts { .. }
+            ) { return PolicyDecision::Allow; }
+        }
+
         // Strictly read-only / non-mutating meta actions are always allowed.
         match action {
             GuiAction::Wait { .. }

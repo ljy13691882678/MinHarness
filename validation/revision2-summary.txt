@@ -1,0 +1,5 @@
+Current installed certificate: 7224a61675652dc25d1d28899fbae900955fe32e2743af1e3ccd18852efdcac1
+Revision 2 fixed certificate: 6dc1fafbf5974a925f102154cc6a4c609546ee9a3fc736c3eef7f7a5ebbc4ba4
+Old signing key was not retained; direct same-signer replacement of that installed package is not established.
+Future builds restore the fixed identity from encrypted GitHub Secrets and verify its digest.
+Policy isolation: 32 passed; 0 failed. Java 11 and D8: passed.
